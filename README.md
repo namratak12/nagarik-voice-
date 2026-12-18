@@ -8,6 +8,26 @@ Nagarik Voice is a civic issue reporting platform. Citizens report public infras
 >
 > This is an independent project. It demonstrates the government workflow with administrator and staff accounts; real government offices do not receive reports automatically.
 
+## Screenshots
+
+**Home page**
+![Home page](docs/screenshots/home.png)
+
+**Issue Map: problems shown on the map of Nepal**
+![Issue Map](docs/screenshots/issue-map.png)
+
+| Report a problem (citizen) | My complaints (citizen) |
+|---|---|
+| ![Report form](docs/screenshots/report-form.png) | ![My complaints](docs/screenshots/my-complaints.png) |
+
+| Complaint details with before and after photos | My work (department staff) |
+|---|---|
+| ![Complaint details](docs/screenshots/complaint-detail.png) | ![Staff work list](docs/screenshots/staff-work.png) |
+
+| Admin overview | Analytics (admin) |
+|---|---|
+| ![Admin overview](docs/screenshots/admin-overview.png) | ![Analytics](docs/screenshots/analytics.png) |
+
 ## Tech stack
 
 Python 3.14 · Django 6.0 · Tailwind CSS v4 · JavaScript · SQLite (development) / PostgreSQL (production) · Leaflet + OpenStreetMap · Chart.js
