@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Complaints map" %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "Complaints map" %}</h1>
+  <p class="mt-1 text-muted">{% translate "Every complaint with a location, including rejected ones. Click a marker to open the complaint." %}</p>
+
+  {% url 'manage:map' as filter_action %}
+  {% include "complaints/_manage_filters.html" with view_mode="map" %}
+
+  <p class="mt-6 text-sm text-muted" aria-live="polite">
+    {% blocktranslate trimmed with shown=points|length %}{{ shown }} of {{ total }} complaints shown on the map{% endblocktranslate %}
+  </p>
+  {% include "complaints/_map_canvas.html" with show_rejected=True %}
+</div>
+{{ points|json_script:"map-points" }}
+{% endblock %}
+
+{% block extra_js %}
+{% include "partials/map_scripts.html" %}
+<script src="{% static 'js/issue-map.js' %}"></script>
+{% endblock %}

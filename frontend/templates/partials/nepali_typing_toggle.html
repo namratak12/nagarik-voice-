@@ -1,0 +1,13 @@
+{% load i18n %}
+{# Switch for Roman → Nepali typing (static/js/nepali-typing.js). Fields with data-nepali-typing follow it. #}
+<div class="rounded-xl border border-brand-100 bg-brand-50 p-4">
+  <label class="flex cursor-pointer items-center gap-3">
+    <input type="checkbox" class="peer sr-only" data-nepali-toggle>
+    <span class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-brand-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
+    <span class="font-semibold text-ink">नेपालीमा लेख्नुहोस् <span class="font-normal text-muted">{% translate "(type Nepali with English letters)" %}</span></span>
+  </label>
+  <p class="mt-2 text-sm text-muted">
+    {% translate "Type a word and press space. Example:" %}
+    <span class="font-medium text-ink" lang="en">saDakamaa khaalDo</span> → <span class="font-medium text-ink" lang="ne">सडकमा खाल्डो</span>
+  </p>
+</div>

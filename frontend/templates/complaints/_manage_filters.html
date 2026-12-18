@@ -1,0 +1,56 @@
+{% load i18n %}
+{# Filters shared by the admin complaint list and the admin map. Needs filter_action and view_mode. #}
+  <form method="get" action="{{ filter_action }}" class="card mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:items-end" aria-label="{% translate 'Filter complaints' %}">
+    {% if filters.queue %}<input type="hidden" name="queue" value="{{ filters.queue }}">{% endif %}
+    <div class="lg:col-span-2">
+      <label for="q" class="block text-sm font-medium">{% translate "Search" %}</label>
+      <input id="q" name="q" value="{{ filters.q }}" placeholder="{% translate 'Reference, title or address' %}" class="field-input mt-1">
+    </div>
+    <div>
+      <label for="status" class="block text-sm font-medium">{% translate "Status" %}</label>
+      <select id="status" name="status" class="field-input mt-1">
+        <option value="">{% translate "Any" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if value == filters.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="category" class="block text-sm font-medium">{% translate "Category" %}</label>
+      <select id="category" name="category" class="field-input mt-1">
+        <option value="">{% translate "Any" %}</option>
+        {% for value, label in categories %}<option value="{{ value }}" {% if value == filters.category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="priority" class="block text-sm font-medium">{% translate "Priority" %}</label>
+      <select id="priority" name="priority" class="field-input mt-1">
+        <option value="">{% translate "Any" %}</option>
+        {% for value, label in priorities %}<option value="{{ value }}" {% if value == filters.priority %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="department" class="block text-sm font-medium">{% translate "Department" %}</label>
+      <select id="department" name="department" class="field-input mt-1">
+        <option value="">{% translate "Any" %}</option>
+        <option value="none" {% if filters.department == "none" %}selected{% endif %}>{% translate "Not assigned" %}</option>
+        {% for d in departments %}<option value="{{ d.pk }}" {% if filters.department == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="date_from" class="block text-sm font-medium">{% translate "Submitted from" %}</label>
+      <input type="date" id="date_from" name="date_from" value="{{ filters.date_from }}" class="field-input mt-1">
+    </div>
+    <div>
+      <label for="date_to" class="block text-sm font-medium">{% translate "Submitted to" %}</label>
+      <input type="date" id="date_to" name="date_to" value="{{ filters.date_to }}" class="field-input mt-1">
+    </div>
+    <div class="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
+      <button type="submit" class="btn-primary">{% translate "Apply" %}</button>
+      <a href="{{ filter_action }}" class="btn-secondary">{% translate "Reset" %}</a>
+      {% if view_mode == "map" %}
+        <a href="{% url 'manage:list' %}?{{ querystring }}" class="btn-secondary">{% translate "Show as list" %}</a>
+      {% else %}
+        <a href="{% url 'manage:map' %}?{{ querystring }}" class="btn-secondary">{% translate "Show on map" %}</a>
+      {% endif %}
+      <a href="{% url 'manage:export' %}?{{ querystring }}" class="btn-secondary">{% translate "Export CSV" %}</a>
+    </div>
+  </form>

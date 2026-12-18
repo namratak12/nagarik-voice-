@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{{ complaint.reference_number }}{% endblock %}
+
+
+{% block content %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <a href="{% url 'complaints:my_list' %}" class="text-sm font-semibold text-brand-700 hover:underline">{% translate "&larr; My complaints" %}</a>
+
+  <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-sm font-medium text-muted">{{ complaint.reference_number }}</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900">{{ complaint.title }}</h1>
+    </div>
+    <div class="text-base">{% include "partials/status_badge.html" with status=complaint.status label=complaint.get_status_display %}</div>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    <div class="space-y-6 lg:col-span-2">
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Details" %}</h2>
+        <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+          <div><dt class="text-muted">{% translate "Category" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.get_category_display }}</dd></div>
+          <div><dt class="text-muted">{% translate "Priority" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.get_priority_display }}</dd></div>
+          <div><dt class="text-muted">{% translate "Submitted" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.created_at|date:"j M Y, g:i A" }}</dd></div>
+          <div><dt class="text-muted">{% translate "Assigned department" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.department|default:"Not assigned yet" }}</dd></div>
+        </dl>
+        {% if complaint.status == "rejected" %}
+          <div class="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+            <strong>{% translate "Why this complaint was rejected:" %}</strong> {{ complaint.rejection_reason }}
+          </div>
+        {% endif %}
+        <p class="mt-6 whitespace-pre-line text-ink">{{ complaint.description }}</p>
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Photos" %}</h2>
+        {% if images %}
+          <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+            {% for img in images %}
+            <li>
+              <a href="{{ img.image.url }}" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-line">
+                <img src="{{ img.image.url }}" alt="{{ img.get_image_type_display }} {{ forloop.counter }}" class="aspect-square w-full object-cover" loading="lazy">
+              </a>
+              <p class="mt-1 text-xs text-muted">{{ img.get_image_type_display }} · {{ img.uploaded_at|date:"j M Y" }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="mt-2 text-sm text-muted">{% translate "No photos." %}</p>
+        {% endif %}
+      </section>
+
+      {% include "complaints/_feedback.html" %}
+
+      {% include "complaints/_progress_updates.html" with show_author=False %}
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Location" %}</h2>
+        <p class="mt-1 text-sm text-muted">{{ complaint.location }}</p>
+        {% if complaint.location.latitude is not None %}
+          <div class="mt-4 h-72 overflow-hidden rounded-xl border border-line" data-complaint-map
+               data-lat="{{ complaint.location.latitude|stringformat:'s' }}" data-lng="{{ complaint.location.longitude|stringformat:'s' }}"
+               role="img" aria-label="{% translate 'Map showing the problem location' %}"></div>
+        {% endif %}
+      </section>
+    </div>
+
+    {# Tracking timeline #}
+    <aside class="card h-fit">
+      <h2 class="font-semibold text-brand-900">{% translate "Tracking timeline" %}</h2>
+      <ol class="mt-6 space-y-6 border-l-2 border-brand-100 pl-6">
+        {% for entry in history %}
+        <li class="relative">
+          <span class="absolute -left-[32px] top-1 size-3.5 rounded-full border-2 border-white bg-brand-600 ring-2 ring-brand-100" aria-hidden="true"></span>
+          {% include "partials/status_badge.html" with status=entry.new_status label=entry.get_new_status_display %}
+          <p class="mt-2 text-xs text-muted"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y, g:i A" }}</time></p>
+          {% if entry.remarks %}<p class="mt-1 text-sm text-ink">{{ entry.remarks }}</p>{% endif %}
+        </li>
+        {% empty %}
+        <li class="text-sm text-muted">{% translate "No updates yet." %}</li>
+        {% endfor %}
+      </ol>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include "partials/map_scripts.html" %}
+<script src="{% static 'js/complaint-map.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if department %}{% blocktranslate trimmed with name=department.name %}Edit {{ name }}{% endblocktranslate %}{% else %}{% translate "Add department" %}{% endif %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+  <a href="{% url 'departments:list' %}" class="text-sm font-semibold text-brand-700 hover:underline">{% translate "&larr; Departments" %}</a>
+  <div class="card mt-4">
+    <h1 class="text-2xl font-bold tracking-tight text-brand-900">{% if department %}{% blocktranslate trimmed with name=department.name %}Edit {{ name }}{% endblocktranslate %}{% else %}{% translate "Add department" %}{% endif %}</h1>
+    <form method="post" class="mt-6 space-y-4" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_errors.html" %}
+      {% for field in form %}{% include "partials/form_field.html" with field=field %}{% endfor %}
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="btn-primary">{% translate "Save" %}</button>
+        <a href="{% url 'departments:list' %}" class="btn-secondary">{% translate "Cancel" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

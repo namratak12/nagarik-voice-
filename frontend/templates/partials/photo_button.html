@@ -1,0 +1,16 @@
+{% load i18n %}
+{% comment %}
+A big "take or choose photos" button for a multiple-photo field. static/js/photo-input.js shows the chosen file names.
+Usage: include "partials/photo_button.html" with field=form.photos
+{% endcomment %}
+<div>
+  {% if field.label %}<p class="block text-sm font-medium text-ink">{{ field.label }}{% if not field.field.required %} <span class="font-normal text-muted">{% translate "(optional)" %}</span>{% endif %}</p>{% endif %}
+  <label for="{{ field.id_for_label }}" class="mt-1 flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50/50 px-6 py-6 text-center hover:border-brand-400 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-600">
+    <svg class="size-9 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5h3.2L8 6h8l1.8 2.5H21V19H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+    <span class="font-semibold text-brand-800">{% translate "Take or choose photos" %}</span>
+    <span class="text-sm text-muted" data-photo-names>{{ field.help_text }}</span>
+    <input type="file" name="{{ field.html_name }}" id="{{ field.id_for_label }}" multiple accept="image/jpeg,image/png,image/webp"
+           class="sr-only" data-photo-input {% if field.errors %}aria-invalid="true"{% endif %}>
+  </label>
+  {% for error in field.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+</div>

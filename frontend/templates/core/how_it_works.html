@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "How It Works" %}{% endblock %}
+
+{% block content %}
+<section class="bg-white">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wider text-accent-600">{% translate "How it works" %}</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight text-brand-900">{% translate "From report to repair" %}</h1>
+    <p class="mt-5 text-lg text-muted">{% translate "Every report follows the same clear steps, so everyone can see what is happening." %}</p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+  <ol class="relative space-y-8 border-l-2 border-brand-100 pl-8">
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">1</span>
+      <h2 class="font-semibold text-ink">{% translate "Spot a problem" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "You notice a pothole, a broken streetlight or a blocked drain and take a photo." %}</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">2</span>
+      <h2 class="font-semibold text-ink">{% translate "Submit a report" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "Sign in, then add a title, description, category, photo and the location (GPS or picked on a map)." %}</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">3</span>
+      <h2 class="font-semibold text-ink">{% translate "Get a reference number" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "Your report gets a unique number, such as NV-2026-000042, and starts as" %} <em>{% translate "Submitted" %}</em>.</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">4</span>
+      <h2 class="font-semibold text-ink">{% translate "Review and assignment" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "An administrator reviews it, sets a priority and assigns it to the responsible department." %}</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">5</span>
+      <h2 class="font-semibold text-ink">{% translate "Work in progress" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "Department staff add progress remarks and evidence as they work." %}</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">6</span>
+      <h2 class="font-semibold text-ink">{% translate "Resolved with evidence" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "When the work is done, staff upload an after-repair photo and mark it" %} <em>{% translate "Resolved" %}</em>.</p>
+    </li>
+    <li>
+      <span class="absolute -left-[17px] grid size-8 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">7</span>
+      <h2 class="font-semibold text-ink">{% translate "You confirm" %}</h2>
+      <p class="mt-1 text-sm text-muted">{% translate "You check the result and confirm the fix, or report that the problem is still there." %}</p>
+    </li>
+  </ol>
+</section>
+
+<section class="border-t border-line bg-white">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h2 class="text-2xl font-bold tracking-tight text-brand-900">{% translate "What each status means" %}</h2>
+    <dl class="mt-6 divide-y divide-line rounded-2xl border border-line">
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="submitted" label="Submitted" %}</dt>
+        <dd class="text-sm text-muted">{% translate "The citizen has sent the complaint." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="under_review" label="Under Review" %}</dt>
+        <dd class="text-sm text-muted">{% translate "An administrator is checking the report." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="assigned" label="Assigned" %}</dt>
+        <dd class="text-sm text-muted">{% translate "The responsible department or staff member has been selected." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="in_progress" label="In Progress" %}</dt>
+        <dd class="text-sm text-muted">{% translate "The department has started working on the issue." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="resolved" label="Resolved" %}</dt>
+        <dd class="text-sm text-muted">{% translate "The department reports the work complete and supplies evidence." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="reopened" label="Reopened" %}</dt>
+        <dd class="text-sm text-muted">{% translate "The citizen or administrator says the issue is not actually fixed." %}</dd>
+      </div>
+      <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:gap-6">
+        <dt class="w-36 shrink-0">{% include "partials/status_badge.html" with status="rejected" label="Rejected" %}</dt>
+        <dd class="text-sm text-muted">{% translate "An administrator rejected the report as invalid or a duplicate, with a reason." %}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

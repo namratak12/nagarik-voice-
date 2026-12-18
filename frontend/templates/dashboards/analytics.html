@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% translate "Analytics" %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "Analytics" %}</h1>
+
+  <dl class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="rounded-2xl border border-line bg-white p-5"><dt class="text-sm text-muted">{% translate "Total complaints" %}</dt><dd class="mt-1 text-3xl font-bold text-ink">{{ total }}</dd></div>
+    <div class="rounded-2xl border border-line bg-white p-5"><dt class="text-sm text-muted">{% translate "Resolved (excl. rejected)" %}</dt><dd class="mt-1 text-3xl font-bold text-ink">{% if resolution_rate is not None %}{{ resolution_rate }}%{% else %}—{% endif %}</dd></div>
+    <div class="rounded-2xl border border-line bg-white p-5"><dt class="text-sm text-muted">{% translate "Average days to resolve" %}</dt><dd class="mt-1 text-3xl font-bold text-ink">{{ avg_days|default_if_none:"—" }}</dd></div>
+    <div class="rounded-2xl border border-line bg-white p-5"><dt class="text-sm text-muted">{% translate "Average citizen rating" %}</dt><dd class="mt-1 text-3xl font-bold text-ink">{% if avg_rating %}{{ avg_rating|floatformat:1 }} / 5{% else %}—{% endif %}</dd></div>
+  </dl>
+
+  <section class="card mt-6">
+    <h2 class="font-semibold text-brand-900">{% translate "Complaints per month" %}</h2>
+    <div class="mt-4 h-64"><canvas data-chart="line" data-source="monthly-data" aria-label="{% translate 'Line chart of complaints per month' %}" role="img"></canvas></div>
+    {% include "dashboards/_chart_table.html" with rows=monthly first="Month" %}
+  </section>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-2">
+    <section class="card">
+      <h2 class="font-semibold text-brand-900">{% translate "By category" %}</h2>
+      <div class="mt-4 h-72"><canvas data-chart="bar" data-source="category-data" aria-label="{% translate 'Bar chart of complaints by category' %}" role="img"></canvas></div>
+      {% include "dashboards/_chart_table.html" with rows=by_category first="Category" %}
+    </section>
+    <section class="card">
+      <h2 class="font-semibold text-brand-900">{% translate "By status" %}</h2>
+      <div class="mt-4 h-72"><canvas data-chart="bar" data-source="status-data" aria-label="{% translate 'Bar chart of complaints by status' %}" role="img"></canvas></div>
+      {% include "dashboards/_chart_table.html" with rows=by_status first="Status" %}
+    </section>
+  </div>
+
+  <section class="card mt-6">
+    <h2 class="font-semibold text-brand-900">{% translate "Department performance" %}</h2>
+    {% if departments %}
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-line text-xs uppercase tracking-wide text-muted">
+          <tr><th scope="col" class="py-2 pr-4">{% translate "Department" %}</th><th scope="col" class="py-2 pr-4 text-right">{% translate "Handled" %}</th><th scope="col" class="py-2 pr-4 text-right">{% translate "Open" %}</th><th scope="col" class="py-2 pr-4 text-right">{% translate "Resolved" %}</th><th scope="col" class="py-2 text-right">{% translate "Avg. days to resolve" %}</th></tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {% for d in departments %}
+          <tr><td class="py-2 pr-4 font-medium">{{ d.name }}</td><td class="py-2 pr-4 text-right tabular-nums">{{ d.handled }}</td><td class="py-2 pr-4 text-right tabular-nums">{{ d.open }}</td><td class="py-2 pr-4 text-right tabular-nums">{{ d.resolved }}</td><td class="py-2 text-right tabular-nums">{{ d.avg_days|default_if_none:"—" }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p class="mt-2 text-sm text-muted">{% translate "No departments yet." %}</p>{% endif %}
+  </section>
+</div>
+
+{{ monthly|json_script:"monthly-data" }}
+{{ by_category|json_script:"category-data" }}
+{{ by_status|json_script:"status-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/charts.js' %}"></script>
+{% endblock %}

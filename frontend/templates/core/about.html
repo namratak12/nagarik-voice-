@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "About" %}{% endblock %}
+
+{% block content %}
+<section class="bg-white">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wider text-accent-600">{% translate "About" %}</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight text-brand-900">{% translate "About Nagarik Voice" %}</h1>
+    <p class="mt-5 text-lg text-muted">
+      {% translate "Nagarik Voice connects citizens with their local authorities through a transparent complaint process. A citizen reports a problem, the authority reviews it and assigns it to the responsible department, the department records its progress, and the citizen can see whether the problem has actually been fixed." %}
+    </p>
+  </div>
+</section>
+
+<section class="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 md:grid-cols-3">
+  <div class="card">
+    <h2 class="font-semibold text-brand-900">{% translate "For citizens" %}</h2>
+    <p class="mt-2 text-sm text-muted">{% translate "Report problems with photos and a location, track every status change, and confirm the result when the work is done." %}</p>
+  </div>
+  <div class="card">
+    <h2 class="font-semibold text-brand-900">{% translate "For administrators" %}</h2>
+    <p class="mt-2 text-sm text-muted">{% translate "Review reports, reject invalid or duplicate ones with a reason, set priority and assign work to departments." %}</p>
+  </div>
+  <div class="card">
+    <h2 class="font-semibold text-brand-900">{% translate "For department staff" %}</h2>
+    <p class="mt-2 text-sm text-muted">{% translate "See assigned work, record progress, and upload completion photos as evidence." %}</p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+  <h2 class="text-2xl font-bold tracking-tight text-brand-900">{% translate "Our principles" %}</h2>
+  <ul class="mt-6 space-y-4 text-muted">
+    <li><strong class="text-ink">{% translate "Transparency." %}</strong> {% translate "Every report has a reference number and a visible status history." %}</li>
+    <li><strong class="text-ink">{% translate "Accountability." %}</strong> {% translate "A report is marked resolved only with remarks and completion evidence, and citizens can say if it is still not fixed." %}</li>
+    <li><strong class="text-ink">{% translate "Privacy." %}</strong> {% translate "Public pages show the problem and its location, never the reporter's name, email or phone number." %}</li>
+  </ul>
+  <p class="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+    {% translate "Nagarik Voice is an independent project. It starts with one municipality (Bharatpur) and demonstrates the government workflow with administrator and department staff accounts. Reports are not sent to real government offices automatically." %}
+  </p>
+</section>
+
+<section class="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+  <h2 class="text-xl font-bold tracking-tight text-brand-900">{% translate "Photo credits" %}</h2>
+  <p class="mt-2 text-sm text-muted">{% translate "Photos on this website come from Wikimedia Commons. They have been resized and cropped." %}</p>
+  <ul class="mt-4 space-y-2 text-sm text-muted">
+    {% for photo in photo_credits %}
+    <li><a href="{{ photo.source }}" class="text-brand-700 hover:underline" rel="noopener">{{ photo.subject }}</a> {% blocktranslate trimmed with author=photo.author %}by {{ author }},{% endblocktranslate %}
+      <a href="{{ photo.license_url }}" class="hover:underline" rel="noopener license">{{ photo.license }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

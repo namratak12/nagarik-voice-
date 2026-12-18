@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Departments" %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "Departments" %}</h1>
+    <a href="{% url 'departments:create' %}" class="btn-primary">{% translate "Add department" %}</a>
+  </div>
+
+  {% if departments %}
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-line bg-surface text-xs uppercase tracking-wide text-muted">
+        <tr>
+          <th scope="col" class="px-4 py-3">{% translate "Department" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Contact" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Active staff" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Open work" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "State" %}</th>
+          <th scope="col" class="px-4 py-3"><span class="sr-only">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        {% for d in departments %}
+        <tr>
+          <td class="px-4 py-3"><p class="font-semibold">{{ d.name }}</p><p class="text-xs text-muted">{{ d.municipality }}</p></td>
+          <td class="px-4 py-3 text-muted">{{ d.contact_email|default:"—" }}{% if d.contact_phone %}<br>{{ d.contact_phone }}{% endif %}</td>
+          <td class="px-4 py-3"><a class="text-brand-700 hover:underline" href="{% url 'departments:staff_list' %}?department={{ d.pk }}">{{ d.staff_count }}</a></td>
+          <td class="px-4 py-3"><a class="text-brand-700 hover:underline" href="{% url 'manage:list' %}?department={{ d.pk }}&amp;queue=active">{{ d.open_count }}</a></td>
+          <td class="px-4 py-3">{% if d.is_active %}<span class="text-emerald-700">{% translate "Active" %}</span>{% else %}<span class="text-muted">{% translate "Inactive" %}</span>{% endif %}</td>
+          <td class="px-4 py-3 text-right"><a href="{% url 'departments:edit' d.pk %}" class="font-semibold text-brand-700 hover:underline">{% translate "Edit" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="mt-6 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+    <p class="font-semibold">{% translate "No departments yet" %}</p>
+    <p class="mt-1 text-sm text-muted">{% translate "Add departments such as Roads, Electricity or Water Supply, then add their staff." %}</p>
+    <a href="{% url 'departments:create' %}" class="btn-primary mt-4">{% translate "Add department" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

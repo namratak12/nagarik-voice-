@@ -1,0 +1,41 @@
+{% load i18n %}
+{# Citizen feedback: the form (when allowed) and earlier answers. Needs `feedback_list`, optional `feedback_form`. #}
+{% if feedback_form %}
+<section class="card border-emerald-200" id="feedback">
+  <h2 class="font-semibold text-emerald-800">{% translate "Was the problem fixed?" %}</h2>
+  <p class="mt-1 text-sm text-muted">{% translate "The department marked this complaint as resolved. Please check and let us know." %}</p>
+  <form method="post" action="{% url 'complaints:feedback' complaint.reference_number %}" class="mt-4 space-y-4" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" with form=feedback_form %}
+    <fieldset>
+      <legend class="text-sm font-medium">{{ feedback_form.is_resolved.label }}</legend>
+      <div class="mt-2 space-y-2">
+        {% for radio in feedback_form.is_resolved %}
+          <label class="flex items-center gap-2 text-sm">{{ radio.tag }} {{ radio.choice_label }}</label>
+        {% endfor %}
+      </div>
+      {% for error in feedback_form.is_resolved.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+    </fieldset>
+    {% include "partials/form_field.html" with field=feedback_form.rating %}
+    {% include "partials/nepali_typing_toggle.html" %}
+    {% include "partials/form_field.html" with field=feedback_form.comment %}
+    <button type="submit" class="btn-primary">{% translate "Send feedback" %}</button>
+  </form>
+</section>
+{% endif %}
+{% if feedback_list %}
+<section class="card">
+  <h2 class="font-semibold text-brand-900">{% translate "Citizen feedback" %}</h2>
+  <ul class="mt-4 divide-y divide-line text-sm">
+    {% for f in feedback_list %}
+    <li class="py-3">
+      <p class="font-medium {% if f.is_resolved %}text-emerald-700{% else %}text-orange-700{% endif %}">
+        {% if f.is_resolved %}{% translate "Confirmed fixed" %}{% else %}{% translate "Reported not fixed" %}{% endif %} · {{ f.rating }}/5
+      </p>
+      {% if f.comment %}<p class="mt-1 whitespace-pre-line">{{ f.comment }}</p>{% endif %}
+      <p class="mt-1 text-xs text-muted">{{ f.created_at|date:"j M Y, g:i A" }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

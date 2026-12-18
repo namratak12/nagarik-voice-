@@ -1,0 +1,18 @@
+{# The citizen's own complaints as a list of rows. Needs `complaints`. #}
+<ul class="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-md shadow-brand-900/5">
+  {% for c in complaints %}
+  <li>
+    <a href="{% url 'complaints:my_detail' c.reference_number %}" class="flex items-center gap-4 p-4 hover:bg-surface sm:p-5">
+      <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700" aria-hidden="true">
+        {% include "partials/category_icon.html" with cat=c.category cls="size-6" %}
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate font-semibold text-ink">{{ c.title }}</span>
+        <span class="mt-0.5 block truncate text-sm text-muted">{% if c.location %}{{ c.location }}, {% endif %}{{ c.created_at|date:"j M Y" }}</span>
+        <span class="mt-0.5 block text-xs text-muted">{{ c.reference_number }}</span>
+      </span>
+      <span class="shrink-0">{% include "partials/status_badge.html" with status=c.status label=c.get_status_display %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

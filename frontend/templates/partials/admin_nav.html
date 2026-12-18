@@ -1,0 +1,14 @@
+{% load i18n %}
+{# Tabs shown at the top of every administrator page. #}
+{% with current=request.resolver_match.view_name %}
+<nav aria-label="{% translate 'Administrator menu' %}" class="border-b border-line bg-white">
+  <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
+    <a href="{% url 'dashboards:admin' %}" class="whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {% if current == 'dashboards:admin' %}border-brand-700 text-brand-800{% else %}border-transparent text-muted hover:text-ink{% endif %}" {% if current == 'dashboards:admin' %}aria-current="page"{% endif %}>{% translate "Overview" %}</a>
+    <a href="{% url 'manage:list' %}" class="whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {% if 'manage:' in current %}border-brand-700 text-brand-800{% else %}border-transparent text-muted hover:text-ink{% endif %}" {% if current == 'manage:list' %}aria-current="page"{% endif %}>{% translate "All complaints" %}</a>
+    <a href="{% url 'dashboards:analytics' %}" class="whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {% if current == 'dashboards:analytics' %}border-brand-700 text-brand-800{% else %}border-transparent text-muted hover:text-ink{% endif %}" {% if current == 'dashboards:analytics' %}aria-current="page"{% endif %}>{% translate "Analytics" %}</a>
+    <a href="{% url 'departments:list' %}" class="whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {% if current == 'departments:list' or current == 'departments:create' or current == 'departments:edit' %}border-brand-700 text-brand-800{% else %}border-transparent text-muted hover:text-ink{% endif %}" {% if current == 'departments:list' %}aria-current="page"{% endif %}>{% translate "Departments" %}</a>
+    <a href="{% url 'departments:staff_list' %}" class="whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {% if 'departments:staff' in current %}border-brand-700 text-brand-800{% else %}border-transparent text-muted hover:text-ink{% endif %}" {% if current == 'departments:staff_list' %}aria-current="page"{% endif %}>{% translate "Staff" %}</a>
+    <a href="{% url 'accounts:profile' %}" class="whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted hover:text-ink">{% translate "Profile settings" %}</a>
+  </div>
+</nav>
+{% endwith %}

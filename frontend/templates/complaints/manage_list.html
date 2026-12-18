@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "All complaints" %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "All complaints" %}</h1>
+
+  {# Queue tabs #}
+  <div class="mt-6 flex flex-wrap gap-2">
+    <a href="{% url 'manage:list' %}" class="rounded-full px-4 py-1.5 text-sm font-medium {% if not filters.queue %}bg-brand-700 text-white{% else %}bg-white text-ink ring-1 ring-line hover:bg-surface{% endif %}">{% translate "All" %}</a>
+    {% for key, label, count in queues %}
+      <a href="?queue={{ key }}" class="rounded-full px-4 py-1.5 text-sm font-medium {% if filters.queue == key %}bg-brand-700 text-white{% else %}bg-white text-ink ring-1 ring-line hover:bg-surface{% endif %}">{{ label }} <span class="ml-1 opacity-75">{{ count }}</span></a>
+    {% endfor %}
+  </div>
+
+  {# Filters #}
+  {% url 'manage:list' as filter_action %}
+  {% include "complaints/_manage_filters.html" with view_mode="list" %}
+
+  <p class="mt-6 text-sm text-muted" aria-live="polite">{% blocktranslate trimmed with count=page.paginator.count count2=page.paginator.count|pluralize %}{{ count }} complaint{{ count2 }}{% endblocktranslate %}</p>
+
+  {% if page.object_list %}
+  <div class="mt-3 overflow-x-auto rounded-2xl border border-line bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-line bg-surface text-xs uppercase tracking-wide text-muted">
+        <tr>
+          <th scope="col" class="px-4 py-3">{% translate "Complaint" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Category" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Priority" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Department" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Status" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Submitted" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        {% for c in page.object_list %}
+        <tr class="hover:bg-surface">
+          <td class="px-4 py-3">
+            <a href="{% url 'manage:detail' c.reference_number %}" class="font-semibold text-brand-800 hover:underline">{{ c.title }}</a>
+            <p class="text-xs text-muted">{{ c.reference_number }}{% if c.location %} · {{ c.location }}{% endif %}</p>
+          </td>
+          <td class="px-4 py-3">{{ c.get_category_display }}</td>
+          <td class="px-4 py-3">{% include "complaints/_priority.html" with priority=c.priority label=c.get_priority_display %}</td>
+          <td class="px-4 py-3">{{ c.department|default:"—" }}{% if c.assigned_to %}<p class="text-xs text-muted">{{ c.assigned_to.get_full_name }}</p>{% endif %}</td>
+          <td class="px-4 py-3">{% include "partials/status_badge.html" with status=c.status label=c.get_status_display %}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-muted">{{ c.created_at|date:"j M Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="mt-6 flex items-center justify-between" aria-label="{% translate 'Pages' %}">
+    {% if page.has_previous %}<a class="btn-secondary" href="?{{ querystring }}&amp;page={{ page.previous_page_number }}">{% translate "&larr; Previous" %}</a>{% else %}<span></span>{% endif %}
+    <span class="text-sm text-muted">{% blocktranslate trimmed with number=page.number num_pages=page.paginator.num_pages %}Page {{ number }} of {{ num_pages }}{% endblocktranslate %}</span>
+    {% if page.has_next %}<a class="btn-secondary" href="?{{ querystring }}&amp;page={{ page.next_page_number }}">{% translate "Next &rarr;" %}</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+    <div class="mt-3 rounded-2xl border border-dashed border-line bg-white p-10 text-center text-muted">{% translate "No complaints match these filters." %}</div>
+  {% endif %}
+</div>
+{% endblock %}

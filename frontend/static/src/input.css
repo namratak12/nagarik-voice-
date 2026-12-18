@@ -1,0 +1,79 @@
+/*
+  Tailwind CSS source file.
+  Build:  npm run build:css   (one time)
+  Watch:  npm run watch:css   (rebuilds automatically while you edit templates)
+  Output: static/css/app.css  (generated — do not edit by hand)
+*/
+
+/* source(none) = only scan the folders listed below (not venv or node_modules). */
+@import "tailwindcss" source(none);
+
+@source "../../templates";  /* frontend/templates: every page template */
+@source "../js";
+
+/* Mukta (SIL Open Font License, static/vendor/mukta): one family for English and Nepali text. */
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 400; font-display: swap; src: url("../vendor/mukta/mukta-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 600; font-display: swap; src: url("../vendor/mukta/mukta-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 700; font-display: swap; src: url("../vendor/mukta/mukta-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 400; font-display: swap; src: url("../vendor/mukta/mukta-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 600; font-display: swap; src: url("../vendor/mukta/mukta-devanagari-600-normal.woff2") format("woff2"); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+@font-face { font-family: "Mukta"; font-style: normal; font-weight: 700; font-display: swap; src: url("../vendor/mukta/mukta-devanagari-700-normal.woff2") format("woff2"); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+
+/* ne: styles used only on Nepali pages (e.g. Devanagari needs more line height). */
+@custom-variant ne (&:lang(ne));
+
+/* Design tokens: one place to change the site's colors and fonts. */
+@theme {
+  --font-sans: "Mukta", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+
+  /* Brand blue, inspired by the blue border of Nepal's flag */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #d9e6ff;
+  --color-brand-200: #b8cffd;
+  --color-brand-300: #87acf8;
+  --color-brand-400: #5281ef;
+  --color-brand-500: #2d5be0;
+  --color-brand-600: #1c42c2;
+  --color-brand-700: #13349c;
+  --color-brand-800: #0f2b7a;
+  --color-brand-900: #0b1f57;
+
+  /* Accent crimson, used sparingly for emphasis */
+  --color-accent-50: #fff1f3;
+  --color-accent-500: #e1243f;
+  --color-accent-600: #c0172f;
+  --color-accent-700: #9c1226;
+
+  /* Neutral surfaces and text */
+  --color-surface: #f7f8fb;
+  --color-line: #e3e7ef;
+  --color-ink: #141a2b;
+  --color-muted: #586178;
+}
+
+/* Reusable pieces used across many templates. */
+@layer components {
+  .field-input {
+    @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-ink shadow-sm placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  }
+  /* Crimson button for the main action ("Report a problem"). */
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  /* Outline button for dark (blue) backgrounds. */
+  .btn-on-dark {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/50 ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white p-6 shadow-md shadow-brand-900/5 sm:p-8;
+  }
+}

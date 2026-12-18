@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% translate "Issue Map" %}{% endblock %}
+
+{% block content %}
+<section class="bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{% translate "Issue map" %}</h1>
+    <p class="mt-3 max-w-2xl text-muted">
+      {% translate "See where in Nepal problems have been reported. Pick a place from the list or click a marker on the map." %}
+      <a href="{% url 'complaints:public_list' %}{% if querystring %}?{{ querystring }}{% endif %}" class="font-semibold text-brand-700 hover:underline">{% translate "View as list &rarr;" %}</a>
+    </p>
+    {% include "complaints/_public_filters.html" with action_url=request.path %}
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm text-muted" aria-live="polite">{% blocktranslate trimmed with points=points|length points2=points|length|pluralize %}{{ points }} complaint{{ points2 }} on the map{% endblocktranslate %}</p>
+    <button type="button" class="btn-secondary" data-map-nepal>{% translate "Show all of Nepal" %}</button>
+  </div>
+
+  {% include "complaints/_map_canvas.html" with map_height="h-[24rem] sm:h-[36rem]" map_start="nepal" %}
+
+    <div class="mt-10">
+      <h2 class="text-xl font-semibold text-brand-900">{% translate "Places with reported problems" %}</h2>
+      {% if points %}
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {% for p in points %}
+        <li>
+          <button type="button" data-map-focus="{{ p.ref }}"
+                  class="flex h-full w-full gap-3 rounded-2xl border border-line bg-white p-4 text-left shadow-sm hover:border-brand-300 hover:bg-brand-50/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+            <svg class="mt-0.5 size-5 shrink-0 text-accent-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15.3 12 22 12 22s7.5-6.7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold text-ink">{{ p.place }}</span>
+              <span class="mt-0.5 block truncate text-sm text-muted">{{ p.title }}</span>
+              <span class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+                {% include "partials/status_badge.html" with status=p.status label=p.status_label %}
+                {{ p.category }}
+              </span>
+            </span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="mt-3 rounded-2xl border border-dashed border-line bg-white p-6 text-center text-sm text-muted">
+        {% translate "No reported problems with a location match these filters." %}
+      </p>
+      {% endif %}
+    </div>
+</section>
+{{ points|json_script:"map-points" }}
+{% endblock %}
+
+{% block extra_js %}
+{% include "partials/map_scripts.html" %}
+<script src="{% static 'js/issue-map.js' %}"></script>
+{% endblock %}

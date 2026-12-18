@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% blocktranslate trimmed with reference_number=complaint.reference_number %}{{ reference_number }} · Manage{% endblocktranslate %}{% endblock %}
+
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <a href="{% url 'manage:list' %}" class="text-sm font-semibold text-brand-700 hover:underline">{% translate "&larr; All complaints" %}</a>
+
+  <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-sm font-medium text-muted">{{ complaint.reference_number }}</p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-brand-900">{{ complaint.title }}</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      {% include "complaints/_priority.html" with priority=complaint.priority label=complaint.get_priority_display %}
+      {% include "partials/status_badge.html" with status=complaint.status label=complaint.get_status_display %}
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    {# Left: the complaint #}
+    <div class="space-y-6 lg:col-span-2">
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Details" %}</h2>
+        <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+          <div><dt class="text-muted">{% translate "Category" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.get_category_display }}</dd></div>
+          <div><dt class="text-muted">{% translate "Submitted" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.created_at|date:"j M Y, g:i A" }}</dd></div>
+          <div><dt class="text-muted">{% translate "Reported by" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.reporter.get_full_name|default:complaint.reporter.email }}<span class="block text-xs font-normal text-muted">{{ complaint.reporter.email }}{% if complaint.reporter.phone %} · {{ complaint.reporter.phone }}{% endif %}</span></dd></div>
+          <div><dt class="text-muted">{% translate "Department" %}</dt><dd class="mt-0.5 font-medium">{{ complaint.department|default:"Not assigned" }}{% if complaint.assigned_to %}<span class="block text-xs font-normal text-muted">{{ complaint.assigned_to.get_full_name }}</span>{% endif %}</dd></div>
+        </dl>
+        <p class="mt-6 whitespace-pre-line">{{ complaint.description }}</p>
+        {% if complaint.status == "rejected" %}
+          <div class="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"><strong>{% translate "Rejection reason:" %}</strong> {{ complaint.rejection_reason }}</div>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Photos" %}</h2>
+        {% if images %}
+        <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+          {% for img in images %}
+          <li>
+            <a href="{{ img.image.url }}" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-line">
+              <img src="{{ img.image.url }}" alt="{{ img.get_image_type_display }} {{ forloop.counter }}" class="aspect-square w-full object-cover" loading="lazy">
+            </a>
+            <p class="mt-1 text-xs text-muted">{{ img.get_image_type_display }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="mt-2 text-sm text-muted">{% translate "No photos." %}</p>{% endif %}
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Location" %}</h2>
+        <p class="mt-1 text-sm text-muted">{{ complaint.location|default:"No location" }}</p>
+        {% if complaint.location.latitude is not None %}
+          <div class="mt-4 h-72 overflow-hidden rounded-xl border border-line" data-complaint-map
+               data-lat="{{ complaint.location.latitude|stringformat:'s' }}" data-lng="{{ complaint.location.longitude|stringformat:'s' }}"
+               role="img" aria-label="{% translate 'Map showing the problem location' %}"></div>
+        {% endif %}
+      </section>
+
+      {% include "complaints/_feedback.html" %}
+
+      {% include "complaints/_progress_updates.html" with show_author=True %}
+
+      {% if duplicates %}
+      <section class="card border-amber-200">
+        <h2 class="font-semibold text-amber-900">{% translate "Possible duplicates" %}</h2>
+        <p class="mt-1 text-sm text-muted">{% translate "Same category, within 150 m and 30 days. If one is the same problem, reject this report with a reason such as “Duplicate of NV-…”." %}</p>
+        <ul class="mt-4 divide-y divide-line text-sm">
+          {% for d in duplicates %}
+          <li class="flex items-center justify-between gap-3 py-3">
+            <a href="{% url 'manage:detail' d.reference_number %}" class="min-w-0 hover:underline">
+              <span class="block truncate font-medium">{{ d.title }}</span>
+              <span class="text-xs text-muted">{% blocktranslate trimmed with reference_number=d.reference_number distance_m=d.distance_m created_at=d.created_at|date:"j M Y" %}{{ reference_number }} · {{ distance_m }} m away · {{ created_at }}{% endblocktranslate %}</span>
+            </a>
+            {% include "partials/status_badge.html" with status=d.status label=d.get_status_display %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Assignment history" %}</h2>
+        {% if assignments %}
+        <ul class="mt-4 divide-y divide-line text-sm">
+          {% for a in assignments %}
+          <li class="py-3">
+            <p><strong>{{ a.department }}</strong>{% if a.staff %} · {{ a.staff.get_full_name|default:a.staff.email }}{% endif %}</p>
+            <p class="text-xs text-muted">{% blocktranslate trimmed with assigned_at=a.assigned_at|date:"j M Y, g:i A" assigned_by=a.assigned_by|default:"—" %}{{ assigned_at }} by {{ assigned_by }}{% endblocktranslate %}</p>
+            {% if a.note %}<p class="mt-1 text-muted">{{ a.note }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="mt-2 text-sm text-muted">{% translate "Not assigned yet." %}</p>{% endif %}
+      </section>
+    </div>
+
+    {# Right: actions and timeline #}
+    <div class="space-y-6">
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Change status" %}</h2>
+        {% if status_form.fields.new_status.choices %}
+        <form method="post" action="{% url 'manage:action' complaint.reference_number 'status' %}" class="mt-4 space-y-3" novalidate>
+          {% csrf_token %}
+          {% include "partials/form_errors.html" with form=status_form %}
+          {% include "partials/form_field.html" with field=status_form.new_status %}
+          {% include "partials/form_field.html" with field=status_form.remarks %}
+          <button type="submit" class="btn-primary w-full">{% translate "Update status" %}</button>
+        </form>
+        {% else %}
+          <p class="mt-2 text-sm text-muted">{% translate "No status change is available here." %}</p>
+        {% endif %}
+      </section>
+
+      {% if can_assign %}
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% if complaint.department %}{% translate "Reassign" %}{% else %}{% translate "Assign" %}{% endif %}</h2>
+        <form method="post" action="{% url 'manage:action' complaint.reference_number 'assign' %}" class="mt-4 space-y-3" novalidate>
+          {% csrf_token %}
+          {% include "partials/form_errors.html" with form=assign_form %}
+          {% include "partials/form_field.html" with field=assign_form.department %}
+          {% include "partials/form_field.html" with field=assign_form.staff %}
+          {% include "partials/form_field.html" with field=assign_form.note %}
+          <button type="submit" class="btn-primary w-full">{% if complaint.department %}{% translate "Reassign" %}{% else %}{% translate "Assign" %}{% endif %}</button>
+        </form>
+        {% if not assign_form.fields.department.queryset.exists %}
+          <p class="mt-3 text-sm text-muted">{% translate "No active departments." %} <a href="{% url 'departments:create' %}" class="font-semibold text-brand-700 hover:underline">{% translate "Add one" %}</a>.</p>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Priority" %}</h2>
+        <form method="post" action="{% url 'manage:action' complaint.reference_number 'priority' %}" class="mt-4 flex items-end gap-2" novalidate>
+          {% csrf_token %}
+          <div class="flex-1">
+            <label for="{{ priority_form.priority.id_for_label }}" class="sr-only">{% translate "Priority" %}</label>
+            {{ priority_form.priority }}
+          </div>
+          <button type="submit" class="btn-secondary">{% translate "Save" %}</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 class="font-semibold text-brand-900">{% translate "Timeline" %}</h2>
+        <ol class="mt-6 space-y-6 border-l-2 border-brand-100 pl-6">
+          {% for entry in history %}
+          <li class="relative">
+            <span class="absolute -left-[32px] top-1 size-3.5 rounded-full border-2 border-white bg-brand-600 ring-2 ring-brand-100" aria-hidden="true"></span>
+            {% include "partials/status_badge.html" with status=entry.new_status label=entry.get_new_status_display %}
+            <p class="mt-2 text-xs text-muted">{{ entry.created_at|date:"j M Y, g:i A" }}{% if entry.changed_by %} · {{ entry.changed_by }}{% endif %}</p>
+            {% if entry.remarks %}<p class="mt-1 text-sm">{{ entry.remarks }}</p>{% endif %}
+          </li>
+          {% empty %}<li class="text-sm text-muted">{% translate "No history." %}</li>{% endfor %}
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include "partials/map_scripts.html" %}
+<script src="{% static 'js/complaint-map.js' %}"></script>
+{% endblock %}

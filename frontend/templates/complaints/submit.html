@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% translate "Report a problem" %}{% endblock %}
+
+
+{% block content %}
+
+<div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+  <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "Report a problem" %}</h1>
+  <p class="mt-1 text-muted">{% translate "Fill in the details below. You will get a reference number to track your report." %}</p>
+
+  <form method="post" enctype="multipart/form-data" class="mt-8 space-y-8" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_errors.html" %}
+    {% include "partials/nepali_typing_toggle.html" %}
+
+    <fieldset class="card space-y-4 [&>legend+*]:clear-both [&>legend+*]:!mt-0">
+      <legend class="float-left mb-4 w-full text-lg font-semibold text-brand-900">{% translate "1. What is the problem?" %}</legend>
+      {% include "partials/form_field.html" with field=form.title %}
+      {# Category as picture buttons (radio buttons underneath) #}
+      <div role="radiogroup" aria-labelledby="category-label">
+        <p id="category-label" class="block text-sm font-medium text-ink">{{ form.category.label }}</p>
+        <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {% for value, label in form.fields.category.choices %}{% if value %}
+          <label class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-line bg-white p-4 text-center text-sm font-medium text-ink hover:border-brand-300 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800 has-[:checked]:ring-2 has-[:checked]:ring-brand-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-600">
+            <input type="radio" name="{{ form.category.html_name }}" value="{{ value }}" class="sr-only" {% if form.category.value == value %}checked{% endif %} required>
+            <span class="grid size-11 place-items-center rounded-xl bg-brand-700 text-white">{% include "partials/category_icon.html" with cat=value cls="size-6" %}</span>
+            {{ label }}
+          </label>
+          {% endif %}{% endfor %}
+        </div>
+        {% for error in form.category.errors %}<p class="mt-1 text-sm text-red-700">{{ error }}</p>{% endfor %}
+      </div>
+      {% include "partials/form_field.html" with field=form.description %}
+    </fieldset>
+
+    <fieldset class="card space-y-4 [&>legend+*]:clear-both [&>legend+*]:!mt-0">
+      <legend class="float-left mb-4 w-full text-lg font-semibold text-brand-900">{% translate "2. Photos" %}</legend>
+      {% include "partials/photo_button.html" with field=form.photos %}
+    </fieldset>
+
+    <fieldset class="card space-y-4 [&>legend+*]:clear-both [&>legend+*]:!mt-0" data-location-picker
+              data-label-picked="{% translate 'Location marked. Drag the pin if it is not exactly right.' %}">
+      <legend class="float-left mb-4 w-full text-lg font-semibold text-brand-900">{% translate "3. Where is it?" %}</legend>
+      <p class="text-sm text-muted">{% translate "Click the map to place a pin (you can drag it), or use your current location." %}</p>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-secondary" data-use-gps>
+          <svg class="mr-2 size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+          {% translate "Use my current location" %}
+        </button>
+        <p class="text-sm text-muted" data-gps-status role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="location-map" class="h-80 w-full overflow-hidden rounded-xl border border-line" data-map
+           role="application" aria-label="{% translate 'Map: click to choose the problem location' %}"></div>
+
+      {# The map fills these in; people never need to type coordinates. #}
+      {{ form.latitude.as_hidden }}{{ form.longitude.as_hidden }}
+      {% if form.latitude.errors %}<p class="text-sm text-red-700">{{ form.latitude.errors.0 }}</p>
+      {% elif form.longitude.errors %}<p class="text-sm text-red-700">{{ form.longitude.errors.0 }}</p>{% endif %}
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="sm:col-span-2">{% include "partials/form_field.html" with field=form.address %}</div>
+        {% include "partials/form_field.html" with field=form.ward_number %}
+      </div>
+    </fieldset>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="submit" class="btn-accent px-6 py-3 text-base">{% translate "Submit complaint" %}</button>
+      <a href="{% url 'complaints:my_list' %}" class="btn-secondary px-6 py-3 text-base">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include "partials/map_scripts.html" %}
+<script src="{% static 'js/location-picker.js' %}"></script>
+{% endblock %}

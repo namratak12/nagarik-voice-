@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Access denied" %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-lg px-4 py-20 text-center sm:px-6">
+  <p class="text-sm font-semibold uppercase tracking-wider text-accent-600">403</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight text-brand-900">{% translate "Access denied" %}</h1>
+  <p class="mt-3 text-muted">{% translate "Your account does not have permission to open this page." %}</p>
+  <a href="{% url 'core:home' %}" class="btn-primary mt-6">{% translate "Go to home page" %}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{# Colored status label. Usage: {% include "partials/status_badge.html" with status=c.status label=c.get_status_display %} #}
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset
+  {% if status == 'submitted' %}bg-slate-50 text-slate-700 ring-slate-200
+  {% elif status == 'under_review' %}bg-amber-50 text-amber-800 ring-amber-200
+  {% elif status == 'assigned' %}bg-sky-50 text-sky-800 ring-sky-200
+  {% elif status == 'in_progress' %}bg-brand-50 text-brand-800 ring-brand-200
+  {% elif status == 'resolved' %}bg-emerald-50 text-emerald-800 ring-emerald-200
+  {% elif status == 'reopened' %}bg-orange-50 text-orange-800 ring-orange-200
+  {% else %}bg-red-50 text-red-800 ring-red-200{% endif %}">
+  <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>{{ label }}
+</span>

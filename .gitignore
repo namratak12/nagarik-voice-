@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment (recreate with: python -m venv venv)
+venv/
+
+# Secrets — never commit
+.env
+
+# Local database and user uploads
+db.sqlite3
+media/
+
+# Generated files (recreate with: npm install && npm run build:css / collectstatic)
+node_modules/
+frontend/static/css/app.css
+staticfiles/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

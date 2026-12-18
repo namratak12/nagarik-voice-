@@ -1,0 +1,1703 @@
+# Nepali translation of Nagarik Voice. Edit msgstr lines, then run: python manage.py translations
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: ne\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: backend/accounts/forms.py:31
+msgid "An account with this email already exists."
+msgstr "यो इमेलको खाता पहिले नै छ।"
+
+#: backend/accounts/forms.py:73
+msgid "Too many failed login attempts. Please try again in %(minutes)s minutes."
+msgstr "धेरै पटक गलत लगइन प्रयास भयो। कृपया %(minutes)s मिनेटपछि फेरि प्रयास गर्नुहोस्।"
+
+#: backend/accounts/models.py:56
+msgid "Citizen"
+msgstr "नागरिक"
+
+#: backend/accounts/models.py:57
+msgid "Government administrator"
+msgstr "सरकारी प्रशासक"
+
+#: backend/accounts/models.py:58
+msgid "Department staff"
+msgstr "विभागका कर्मचारी"
+
+#: backend/accounts/views.py:26
+msgid "Welcome to Nagarik Voice! Your account has been created."
+msgstr "नागरिक आवाजमा स्वागत छ! तपाईंको खाता बनेको छ।"
+
+#: backend/accounts/views.py:43
+msgid "Your password has been changed."
+msgstr "तपाईंको पासवर्ड परिवर्तन भयो।"
+
+#: backend/accounts/views.py:57
+msgid "Your profile has been updated."
+msgstr "तपाईंको प्रोफाइल अपडेट भयो।"
+
+#: backend/complaints/forms.py:58
+msgid "A short summary, e.g. “Deep pothole near Narayangadh Chowk”."
+msgstr "छोटो सारांश, जस्तै “नारायणगढ चोक नजिक गहिरो खाल्डो”।"
+
+#: backend/complaints/forms.py:63
+msgid "What is the problem, how serious is it, and since when?"
+msgstr "समस्या के हो, कति गम्भीर छ, र कहिलेदेखि छ?"
+
+#: backend/complaints/forms.py:65
+msgid "1 to 3 photos, up to 5 MB each"
+msgstr "१ देखि ३ वटा फोटो, प्रत्येक ५ MB सम्म"
+
+#: backend/complaints/forms.py:66
+msgid "Address or landmark"
+msgstr "ठेगाना वा चिनारी ठाउँ"
+
+#: backend/complaints/forms.py:68
+msgid "Ward number"
+msgstr "वडा नम्बर"
+
+#: backend/complaints/forms.py:93
+msgid "New status"
+msgstr "नयाँ स्थिति"
+
+#: backend/complaints/forms.py:96
+msgid "Shown to the citizen on the tracking timeline. Required when rejecting."
+msgstr "नागरिकले ट्र्याकिङ टाइमलाइनमा देख्छन्। अस्वीकार गर्दा अनिवार्य।"
+
+#: backend/complaints/forms.py:115
+msgid "Choose a department"
+msgstr "विभाग छान्नुहोस्"
+
+#: backend/complaints/forms.py:117
+msgid "Staff member"
+msgstr "कर्मचारी"
+
+#: backend/complaints/forms.py:118
+msgid "Optional. Leave empty to let the department decide who does the work."
+msgstr "ऐच्छिक। काम कसले गर्ने विभागलाई नै तय गर्न दिन खाली छोड्नुहोस्।"
+
+#: backend/complaints/forms.py:122
+msgid "Internal note for the department (not shown to the citizen)."
+msgstr "विभागका लागि आन्तरिक टिप्पणी (नागरिकलाई देखाइँदैन)।"
+
+#: backend/complaints/forms.py:153
+msgid "Progress note"
+msgstr "प्रगति टिप्पणी"
+
+#: backend/complaints/forms.py:154
+msgid "Shown to the citizen."
+msgstr "नागरिकलाई देखाइन्छ।"
+
+#: backend/complaints/forms.py:156
+msgid "Up to 3 photos, 5 MB each"
+msgstr "बढीमा ३ वटा फोटो, प्रत्येक ५ MB"
+
+#: backend/complaints/forms.py:161
+msgid "Completion details"
+msgstr "काम सम्पन्नको विवरण"
+
+#: backend/complaints/forms.py:162
+msgid "What was done to fix the problem. Shown to the citizen."
+msgstr "समस्या समाधान गर्न के गरियो। नागरिकलाई देखाइन्छ।"
+
+#: backend/complaints/forms.py:164
+msgid "After-repair photos"
+msgstr "मर्मतपछिका फोटो"
+
+#: backend/complaints/forms.py:164
+msgid "1 to 3 photos, 5 MB each"
+msgstr "१ देखि ३ वटा फोटो, प्रत्येक ५ MB"
+
+#: backend/complaints/forms.py:172
+msgid "Is the problem fixed?"
+msgstr "समस्या समाधान भयो?"
+
+#: backend/complaints/forms.py:177
+msgid "How satisfied are you with how it was handled?"
+msgstr "यो काम जसरी गरियो, त्यसमा तपाईं कत्तिको सन्तुष्ट हुनुहुन्छ?"
+
+#: backend/complaints/forms.py:182
+msgid "Required if the problem is not fixed."
+msgstr "समस्या समाधान नभएको भए अनिवार्य।"
+
+#: backend/complaints/forms.py:85
+msgid "The selected location is outside Nepal. Please mark the correct place on the map."
+msgstr "छानिएको ठाउँ नेपालबाहिर छ। कृपया नक्सामा सही ठाउँ चिन्ह लगाउनुहोस्।"
+
+#: backend/complaints/forms.py:106
+msgid "Please give the reason for rejecting this complaint."
+msgstr "कृपया यो उजुरी अस्वीकार गर्नुको कारण लेख्नुहोस्।"
+
+#: backend/complaints/forms.py:192
+msgid "Please describe what is still wrong."
+msgstr "कृपया अझै के समस्या छ लेख्नुहोस्।"
+
+#: backend/complaints/forms.py:39
+msgid "Please add at least one photo."
+msgstr "कृपया कम्तीमा एउटा फोटो राख्नुहोस्।"
+
+#: backend/complaints/forms.py:42
+msgid "You can upload at most %(count)s photos."
+msgstr "तपाईं बढीमा %(count)s वटा फोटो राख्न सक्नुहुन्छ।"
+
+#: backend/complaints/forms.py:134
+msgid "No specific person"
+msgstr "कुनै तोकिएको व्यक्ति छैन"
+
+#: backend/complaints/forms.py:144
+msgid "%(staff)s is not a member of %(department)s."
+msgstr "%(staff)s %(department)s का सदस्य होइनन्।"
+
+#: backend/complaints/forms.py:47
+msgid "“%(name)s” is larger than 5 MB."
+msgstr "“%(name)s” ५ MB भन्दा ठूलो छ।"
+
+#: backend/complaints/forms.py:51
+msgid "“%(name)s” is not a JPEG, PNG or WebP image."
+msgstr "“%(name)s” JPEG, PNG वा WebP फोटो होइन।"
+
+#: backend/complaints/forms.py:178
+msgid "Choose a rating"
+msgstr "मूल्याङ्कन छान्नुहोस्"
+
+#: backend/complaints/manage_views.py:31
+msgid "Needs review"
+msgstr "समीक्षा बाँकी"
+
+#: backend/complaints/manage_views.py:32
+msgid "Under review"
+msgstr "समीक्षामा"
+
+#: backend/complaints/manage_views.py:33
+msgid "Being worked on"
+msgstr "काम हुँदै"
+
+#: backend/complaints/manage_views.py:214
+msgid "Please correct the errors below."
+msgstr "कृपया तलका त्रुटि सच्याउनुहोस्।"
+
+#: backend/complaints/manage_views.py:183
+msgid "Status changed to “%(status)s”."
+msgstr "स्थिति “%(status)s” मा परिवर्तन भयो।"
+
+#: backend/complaints/manage_views.py:194
+msgid "Priority set to %(priority)s."
+msgstr "प्राथमिकता %(priority)s राखियो।"
+
+#: backend/complaints/manage_views.py:206
+msgid "Assigned to %(department)s."
+msgstr "%(department)s लाई तोकियो।"
+
+#: backend/complaints/models.py:19
+msgid "Roads and transportation"
+msgstr "सडक र यातायात"
+
+#: backend/complaints/models.py:20
+msgid "Electricity and public lighting"
+msgstr "बिजुली र सडक बत्ती"
+
+#: backend/complaints/models.py:21
+msgid "Drainage and sanitation"
+msgstr "ढल र सरसफाइ"
+
+#: backend/complaints/models.py:22
+msgid "Water supply"
+msgstr "खानेपानी"
+
+#: backend/complaints/models.py:23
+msgid "Public facilities"
+msgstr "सार्वजनिक सुविधा"
+
+#: backend/complaints/models.py:24
+msgid "Other infrastructure"
+msgstr "अन्य पूर्वाधार"
+
+#: backend/complaints/models.py:27
+msgid "Submitted"
+msgstr "पेस गरिएको"
+
+#: backend/complaints/models.py:28
+msgid "Under Review"
+msgstr "समीक्षामा"
+
+#: backend/complaints/models.py:29
+msgid "Assigned"
+msgstr "तोकिएको"
+
+#: backend/complaints/models.py:30
+msgid "In Progress"
+msgstr "काम हुँदै"
+
+#: backend/complaints/models.py:31
+msgid "Resolved"
+msgstr "समाधान भयो"
+
+#: backend/complaints/models.py:32
+msgid "Reopened"
+msgstr "फेरि खोलिएको"
+
+#: backend/complaints/models.py:33
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+#: backend/complaints/models.py:36
+msgid "Low"
+msgstr "कम"
+
+#: backend/complaints/models.py:37
+msgid "Medium"
+msgstr "मध्यम"
+
+#: backend/complaints/models.py:38
+msgid "High"
+msgstr "उच्च"
+
+#: backend/complaints/models.py:93
+msgid "Street, landmark or area name"
+msgstr "सडक, चिनारी ठाउँ वा टोलको नाम"
+
+#: backend/complaints/models.py:120
+msgid "Reported photo"
+msgstr "उजुरीको फोटो"
+
+#: backend/complaints/models.py:121
+msgid "Progress photo"
+msgstr "प्रगतिको फोटो"
+
+#: backend/complaints/models.py:122
+msgid "After-repair photo"
+msgstr "मर्मतपछिको फोटो"
+
+#: backend/complaints/staff_views.py:28
+msgid "Open work"
+msgstr "बाँकी काम"
+
+#: backend/complaints/staff_views.py:90
+msgid "Work started."
+msgstr "काम सुरु भयो।"
+
+#: backend/complaints/staff_views.py:105
+msgid "Progress update added."
+msgstr "प्रगति विवरण थपियो।"
+
+#: backend/complaints/staff_views.py:108
+msgid "Marked as resolved. The citizen can now confirm the fix."
+msgstr "समाधान भएको भनी चिन्ह लगाइयो। अब नागरिकले पुष्टि गर्न सक्छन्।"
+
+#: backend/complaints/views.py:141
+msgid "All"
+msgstr "सबै"
+
+#: backend/complaints/views.py:141
+msgid "Open"
+msgstr "बाँकी"
+
+#: backend/complaints/views.py:103
+msgid "Your complaint has been submitted. Reference number: %(ref)s"
+msgstr "तपाईंको उजुरी पेस भयो। सन्दर्भ नम्बर: %(ref)s"
+
+#: backend/complaints/views.py:191
+msgid "Thank you for confirming the fix."
+msgstr "समाधान पुष्टि गर्नुभएकोमा धन्यवाद।"
+
+#: backend/complaints/views.py:193
+msgid "Thank you. The complaint has been reopened for review."
+msgstr "धन्यवाद। उजुरी समीक्षाका लागि फेरि खोलिएको छ।"
+
+#: backend/complaints/workflow.py:74
+msgid "This department is inactive."
+msgstr "यो विभाग निष्क्रिय छ।"
+
+#: backend/complaints/workflow.py:76
+msgid "The staff member must be an active member of the chosen department."
+msgstr "कर्मचारी छानिएको विभागको सक्रिय सदस्य हुनुपर्छ।"
+
+#: backend/complaints/workflow.py:103
+msgid "This complaint is not assigned to your department."
+msgstr "यो उजुरी तपाईंको विभागलाई तोकिएको छैन।"
+
+#: backend/complaints/workflow.py:115
+msgid "Only assigned complaints can be started."
+msgstr "तोकिएका उजुरीमा मात्र काम सुरु गर्न मिल्छ।"
+
+#: backend/complaints/workflow.py:129
+msgid "Progress can only be added while the work is open."
+msgstr "काम चलिरहेको बेला मात्र प्रगति थप्न मिल्छ।"
+
+#: backend/complaints/workflow.py:140
+msgid "Only open work can be marked resolved."
+msgstr "चलिरहेको काम मात्र समाधान भएको भनी चिन्ह लगाउन मिल्छ।"
+
+#: backend/complaints/workflow.py:142
+msgid "Completion remarks and at least one after-repair photo are required."
+msgstr "काम सम्पन्नको विवरण र कम्तीमा एउटा मर्मतपछिको फोटो अनिवार्य छ।"
+
+#: backend/complaints/workflow.py:171
+msgid "Feedback cannot be given for this complaint now."
+msgstr "अहिले यो उजुरीमा प्रतिक्रिया दिन मिल्दैन।"
+
+#: backend/complaints/workflow.py:44
+msgid "Cannot change status from “%(old)s” to “%(new)s”."
+msgstr "स्थिति “%(old)s” बाट “%(new)s” मा बदल्न मिल्दैन।"
+
+#: backend/complaints/workflow.py:48
+msgid "A reason is required to reject a complaint."
+msgstr "उजुरी अस्वीकार गर्न कारण अनिवार्य छ।"
+
+#: backend/complaints/workflow.py:72
+msgid "A “%(status)s” complaint cannot be assigned."
+msgstr "“%(status)s” स्थितिको उजुरी तोक्न मिल्दैन।"
+
+#: backend/core/views.py:23
+msgid "Potholes, damaged roads, broken footpaths"
+msgstr "खाल्डा, बिग्रेका सडक, भाँचिएका फुटपाथ"
+
+#: backend/core/views.py:24
+msgid "Broken streetlights, damaged public poles"
+msgstr "बिग्रेका सडक बत्ती, क्षति भएका सार्वजनिक पोल"
+
+#: backend/core/views.py:25
+msgid "Blocked drains, overflowing sewage, public waste"
+msgstr "थुनिएका ढल, उर्लिएको ढल, सार्वजनिक फोहोर"
+
+#: backend/core/views.py:26
+msgid "Leaking pipes, damaged public taps"
+msgstr "चुहिने पाइप, बिग्रेका सार्वजनिक धारा"
+
+#: backend/core/views.py:27
+msgid "Damaged parks, benches and playgrounds"
+msgstr "बिग्रेका पार्क, बेन्च र खेल मैदान"
+
+#: backend/core/views.py:28
+msgid "Fallen poles and other public infrastructure"
+msgstr "ढलेका पोल र अन्य सार्वजनिक पूर्वाधार"
+
+#: backend/core/views.py:14
+msgid "You send a photo and pin the place."
+msgstr "तपाईं फोटो पठाउनुहुन्छ र ठाउँ नक्सामा चिन्ह लगाउनुहुन्छ।"
+
+#: backend/core/views.py:15
+msgid "The municipality checks the report."
+msgstr "नगरपालिकाले उजुरी जाँच गर्छ।"
+
+#: backend/core/views.py:16
+msgid "It goes to the right department."
+msgstr "उजुरी सम्बन्धित विभागमा पठाइन्छ।"
+
+#: backend/core/views.py:17
+msgid "In progress"
+msgstr "काम हुँदैछ"
+
+#: backend/core/views.py:17
+msgid "Staff post updates from the site."
+msgstr "कर्मचारीले काम भइरहेको ठाउँबाट अपडेट दिन्छन्।"
+
+#: backend/core/views.py:18
+msgid "You see the after-repair photo and confirm."
+msgstr "तपाईं मर्मतपछिको फोटो हेरेर पुष्टि गर्नुहुन्छ।"
+
+#: backend/departments/models.py:38
+msgid "Inactive departments cannot receive new assignments."
+msgstr "निष्क्रिय विभागलाई नयाँ काम तोक्न मिल्दैन।"
+
+#: backend/departments/views.py:34
+msgid "Department “%(name)s” saved."
+msgstr "विभाग “%(name)s” सुरक्षित भयो।"
+
+#: backend/departments/views.py:60
+msgid "Staff account created for %(name)s. Share the password with them privately."
+msgstr "%(name)s को कर्मचारी खाता बन्यो। पासवर्ड उहाँलाई गोप्य रूपमा दिनुहोस्।"
+
+#: backend/departments/views.py:72
+msgid "%(name)s updated."
+msgstr "%(name)s अपडेट भयो।"
+
+#: frontend/templates/403.html
+msgid "Access denied"
+msgstr "पहुँच छैन"
+
+#: frontend/templates/403.html
+msgid "Your account does not have permission to open this page."
+msgstr "तपाईंको खातालाई यो पेज खोल्ने अनुमति छैन।"
+
+#: frontend/templates/403.html
+msgid "Go to home page"
+msgstr "गृहपृष्ठमा जानुहोस्"
+
+#: frontend/templates/404.html
+msgid "Page not found"
+msgstr "पेज भेटिएन"
+
+#: frontend/templates/404.html
+msgid "The page you are looking for does not exist or has been moved."
+msgstr "तपाईंले खोजेको पेज छैन वा सारिएको छ।"
+
+#: frontend/templates/404.html
+msgid "Browse complaints"
+msgstr "उजुरीहरू हेर्नुहोस्"
+
+#: frontend/templates/500.html
+msgid "Something went wrong · Nagarik Voice"
+msgstr "केही गडबड भयो · नागरिक आवाज"
+
+#: frontend/templates/500.html
+msgid "Something went wrong"
+msgstr "केही गडबड भयो"
+
+#: frontend/templates/500.html
+msgid "We could not complete your request. Please try again in a few minutes."
+msgstr "तपाईंको अनुरोध पूरा गर्न सकिएन। कृपया केही मिनेटपछि फेरि प्रयास गर्नुहोस्।"
+
+#: frontend/templates/accounts/login.html
+msgid "Log in"
+msgstr "लग इन"
+
+#: frontend/templates/accounts/login.html
+msgid "Use the email and password for your Nagarik Voice account."
+msgstr "आफ्नो नागरिक आवाज खाताको इमेल र पासवर्ड प्रयोग गर्नुहोस्।"
+
+#: frontend/templates/accounts/login.html
+msgid "New here?"
+msgstr "पहिलो पटक?"
+
+#: frontend/templates/accounts/login.html
+msgid "Create a citizen account"
+msgstr "नागरिक खाता खोल्नुहोस्"
+
+#: frontend/templates/accounts/password_change.html
+msgid "Change password"
+msgstr "पासवर्ड परिवर्तन"
+
+#: frontend/templates/accounts/password_change.html
+msgid "&larr; My profile"
+msgstr "&larr; मेरो प्रोफाइल"
+
+#: frontend/templates/accounts/password_change.html
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"
+
+#: frontend/templates/accounts/profile.html
+msgid "My profile"
+msgstr "मेरो प्रोफाइल"
+
+#: frontend/templates/accounts/profile.html
+msgid "&larr; Back"
+msgstr "&larr; पछाडि"
+
+#: frontend/templates/accounts/profile.html
+msgid "Edit profile"
+msgstr "प्रोफाइल सम्पादन"
+
+#: frontend/templates/accounts/profile.html
+msgid "Email"
+msgstr "इमेल"
+
+#: frontend/templates/accounts/profile.html
+msgid "Phone"
+msgstr "फोन"
+
+#: frontend/templates/accounts/profile.html
+msgid "Member since"
+msgstr "सदस्य भएको मिति"
+
+#: frontend/templates/accounts/profile_edit.html
+msgid "Save changes"
+msgstr "परिवर्तन सुरक्षित गर्नुहोस्"
+
+#: frontend/templates/accounts/register.html
+msgid "Sign up"
+msgstr "खाता खोल्नुहोस्"
+
+#: frontend/templates/accounts/register.html
+msgid "Sign up to report problems in your community and track their progress."
+msgstr "आफ्नो समुदायका समस्या रिपोर्ट गर्न र तिनको प्रगति हेर्न खाता खोल्नुहोस्।"
+
+#: frontend/templates/accounts/register.html
+msgid "Create account"
+msgstr "खाता खोल्नुहोस्"
+
+#: frontend/templates/accounts/register.html
+msgid "Already have an account?"
+msgstr "पहिले नै खाता छ?"
+
+#: frontend/templates/base.html
+msgid "· Nagarik Voice"
+msgstr "· नागरिक आवाज"
+
+#: frontend/templates/base.html
+msgid "Skip to main content"
+msgstr "मुख्य सामग्रीमा जानुहोस्"
+
+#: frontend/templates/base.html
+msgid "Main"
+msgstr "मुख्य"
+
+#: frontend/templates/base.html
+msgid "Open menu"
+msgstr "मेनु खोल्नुहोस्"
+
+#: frontend/templates/base.html
+msgid "Main (mobile)"
+msgstr "मुख्य (मोबाइल)"
+
+#: frontend/templates/base.html
+msgid "Your Community. Your Voice. Our Responsibility."
+msgstr "तपाईंको समुदाय। तपाईंको आवाज। हाम्रो जिम्मेवारी।"
+
+#: frontend/templates/base.html
+msgid "Footer"
+msgstr "फुटर"
+
+#: frontend/templates/base.html
+msgid "Explore"
+msgstr "हेर्नुहोस्"
+
+#: frontend/templates/base.html
+msgid "Public complaints"
+msgstr "सार्वजनिक उजुरी"
+
+#: frontend/templates/base.html
+msgid "How it works"
+msgstr "कसरी काम गर्छ"
+
+#: frontend/templates/base.html
+msgid "About"
+msgstr "हाम्रो बारेमा"
+
+#: frontend/templates/base.html
+msgid "Contact"
+msgstr "सम्पर्क"
+
+#: frontend/templates/base.html
+msgid "Nagarik Voice is an independent civic-tech project. It demonstrates the municipal workflow with administrator and staff accounts; reports are not sent to government offices automatically."
+msgstr "नागरिक आवाज एउटा स्वतन्त्र नागरिक-प्रविधि परियोजना हो। यसले प्रशासक र कर्मचारी खाताबाट नगरपालिकाको कार्यप्रक्रिया देखाउँछ; उजुरी सरकारी कार्यालयमा आफैँ पठाइँदैन।"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "Was the problem fixed?"
+msgstr "समस्या समाधान भयो?"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "The department marked this complaint as resolved. Please check and let us know."
+msgstr "विभागले यो उजुरी समाधान भएको जनाएको छ। कृपया जाँचेर हामीलाई जानकारी दिनुहोस्।"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "Send feedback"
+msgstr "प्रतिक्रिया पठाउनुहोस्"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "Citizen feedback"
+msgstr "नागरिकको प्रतिक्रिया"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "Confirmed fixed"
+msgstr "समाधान भएको पुष्टि"
+
+#: frontend/templates/complaints/_feedback.html
+msgid "Reported not fixed"
+msgstr "समाधान नभएको जनाइयो"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Filter complaints"
+msgstr "उजुरी छान्नुहोस्"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Search"
+msgstr "खोज्नुहोस्"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Reference, title or address"
+msgstr "सन्दर्भ नम्बर, शीर्षक वा ठेगाना"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Status"
+msgstr "स्थिति"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Any"
+msgstr "कुनै पनि"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Category"
+msgstr "वर्ग"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Priority"
+msgstr "प्राथमिकता"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Department"
+msgstr "विभाग"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Not assigned"
+msgstr "तोकिएको छैन"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Submitted from"
+msgstr "पेस मिति (देखि)"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Submitted to"
+msgstr "पेस मिति (सम्म)"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Apply"
+msgstr "लागू गर्नुहोस्"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Reset"
+msgstr "रिसेट"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Show as list"
+msgstr "सूचीमा देखाउनुहोस्"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Show on map"
+msgstr "नक्सामा देखाउनुहोस्"
+
+#: frontend/templates/complaints/_manage_filters.html
+msgid "Export CSV"
+msgstr "CSV डाउनलोड"
+
+#: frontend/templates/complaints/_map_canvas.html
+msgid "Reported"
+msgstr "रिपोर्ट भएका"
+
+#: frontend/templates/complaints/_map_canvas.html
+msgid "Open complaint"
+msgstr "उजुरी खोल्नुहोस्"
+
+#: frontend/templates/complaints/_map_canvas.html
+msgid "Map of reported problems"
+msgstr "रिपोर्ट गरिएका समस्याको नक्सा"
+
+#: frontend/templates/complaints/_map_canvas.html
+msgid "Legend"
+msgstr "संकेत"
+
+#: frontend/templates/complaints/_map_canvas.html
+msgid "Submitted / under review"
+msgstr "पेस गरिएको / समीक्षामा"
+
+#: frontend/templates/complaints/_progress_updates.html
+msgid "Progress updates"
+msgstr "प्रगति विवरण"
+
+#: frontend/templates/complaints/_progress_updates.html
+msgid "No progress updates yet."
+msgstr "अहिलेसम्म प्रगति विवरण छैन।"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "Reference, title or place"
+msgstr "सन्दर्भ नम्बर, शीर्षक वा ठाउँ"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "All categories"
+msgstr "सबै वर्ग"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "All statuses"
+msgstr "सबै स्थिति"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "Ward"
+msgstr "वडा"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "Apply filters"
+msgstr "छान्नुहोस्"
+
+#: frontend/templates/complaints/_public_filters.html
+msgid "Clear"
+msgstr "हटाउनुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "%(reference_number)s · Manage"
+msgstr "%(reference_number)s · व्यवस्थापन"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "&larr; All complaints"
+msgstr "&larr; सबै उजुरी"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Details"
+msgstr "विवरण"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Reported by"
+msgstr "रिपोर्ट गर्ने"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Rejection reason:"
+msgstr "अस्वीकारको कारण:"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Photos"
+msgstr "फोटोहरू"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "No photos."
+msgstr "फोटो छैन।"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Location"
+msgstr "स्थान"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Map showing the problem location"
+msgstr "समस्याको स्थान देखाउने नक्सा"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Possible duplicates"
+msgstr "सम्भावित दोहोरो उजुरी"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Same category, within 150 m and 30 days. If one is the same problem, reject this report with a reason such as “Duplicate of NV-…”."
+msgstr "एउटै वर्ग, १५० मिटर र ३० दिनभित्र। उही समस्या भए “NV-… को दोहोरो” जस्तो कारण लेखेर यो उजुरी अस्वीकार गर्नुहोस्।"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "%(reference_number)s · %(distance_m)s m away · %(created_at)s"
+msgstr "%(reference_number)s · %(distance_m)s मिटर टाढा · %(created_at)s"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Assignment history"
+msgstr "तोकिएको इतिहास"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "%(assigned_at)s by %(assigned_by)s"
+msgstr "%(assigned_at)s, %(assigned_by)s द्वारा"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Not assigned yet."
+msgstr "अहिलेसम्म तोकिएको छैन।"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Change status"
+msgstr "स्थिति बदल्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Update status"
+msgstr "स्थिति अपडेट गर्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "No status change is available here."
+msgstr "यहाँ स्थिति बदल्न मिल्दैन।"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Reassign"
+msgstr "फेरि तोक्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Assign"
+msgstr "तोक्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "No active departments."
+msgstr "सक्रिय विभाग छैन।"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Add one"
+msgstr "थप्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Save"
+msgstr "सुरक्षित गर्नुहोस्"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "Timeline"
+msgstr "टाइमलाइन"
+
+#: frontend/templates/complaints/manage_detail.html
+msgid "No history."
+msgstr "इतिहास छैन।"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "All complaints"
+msgstr "सबै उजुरी"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "%(count)s complaint%(count2)s"
+msgstr "%(count)s उजुरी"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "Complaint"
+msgstr "उजुरी"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "Pages"
+msgstr "पेजहरू"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "&larr; Previous"
+msgstr "&larr; अघिल्लो"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "Page %(number)s of %(num_pages)s"
+msgstr "पेज %(number)s / %(num_pages)s"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "Next &rarr;"
+msgstr "अर्को &rarr;"
+
+#: frontend/templates/complaints/manage_list.html
+msgid "No complaints match these filters."
+msgstr "यी छनोटसँग मिल्ने उजुरी छैन।"
+
+#: frontend/templates/complaints/manage_map.html
+msgid "Complaints map"
+msgstr "उजुरीको नक्सा"
+
+#: frontend/templates/complaints/manage_map.html
+msgid "Every complaint with a location, including rejected ones. Click a marker to open the complaint."
+msgstr "स्थान भएका सबै उजुरी, अस्वीकृत समेत। उजुरी खोल्न चिन्हमा क्लिक गर्नुहोस्।"
+
+#: frontend/templates/complaints/manage_map.html
+msgid "%(shown)s of %(total)s complaints shown on the map"
+msgstr "नक्सामा %(total)s मध्ये %(shown)s उजुरी देखाइएको"
+
+#: frontend/templates/complaints/my_detail.html
+msgid "&larr; My complaints"
+msgstr "&larr; मेरा उजुरी"
+
+#: frontend/templates/complaints/my_detail.html
+msgid "Assigned department"
+msgstr "तोकिएको विभाग"
+
+#: frontend/templates/complaints/my_detail.html
+msgid "Why this complaint was rejected:"
+msgstr "यो उजुरी किन अस्वीकार गरियो:"
+
+#: frontend/templates/complaints/my_detail.html
+msgid "Tracking timeline"
+msgstr "ट्र्याकिङ टाइमलाइन"
+
+#: frontend/templates/complaints/my_detail.html
+msgid "No updates yet."
+msgstr "अहिलेसम्म कुनै अपडेट छैन।"
+
+#: frontend/templates/complaints/public_list.html
+msgid "Public Complaints"
+msgstr "सार्वजनिक उजुरी"
+
+#: frontend/templates/complaints/public_list.html
+msgid "Problems reported by citizens and their current status. Personal details of the people who reported them are never shown."
+msgstr "नागरिकले रिपोर्ट गरेका समस्या र तिनको हालको स्थिति। रिपोर्ट गर्नेको व्यक्तिगत विवरण कहिल्यै देखाइँदैन।"
+
+#: frontend/templates/complaints/public_list.html
+msgid "View on map &rarr;"
+msgstr "नक्सामा हेर्नुहोस् &rarr;"
+
+#: frontend/templates/complaints/public_list.html
+msgid "%(count)s complaint%(count2)s found"
+msgstr "%(count)s उजुरी भेटियो"
+
+#: frontend/templates/complaints/public_list.html
+msgid "No complaints found"
+msgstr "उजुरी भेटिएन"
+
+#: frontend/templates/complaints/public_list.html
+msgid "Try different filters."
+msgstr "अर्को छनोट प्रयोग गर्नुहोस्।"
+
+#: frontend/templates/complaints/public_list.html
+msgid "Nothing has been reported yet."
+msgstr "अहिलेसम्म केही रिपोर्ट भएको छैन।"
+
+#: frontend/templates/complaints/public_map.html
+msgid "Issue Map"
+msgstr "समस्याको नक्सा"
+
+#: frontend/templates/complaints/public_map.html
+msgid "Issue map"
+msgstr "समस्याको नक्सा"
+
+#: frontend/templates/complaints/public_map.html
+msgid "See where in Nepal problems have been reported. Pick a place from the list or click a marker on the map."
+msgstr "नेपालमा कहाँ कहाँ समस्या उजुरी गरिएका छन् हेर्नुहोस्। सूचीबाट ठाउँ छान्नुहोस् वा नक्सामा चिन्हमा क्लिक गर्नुहोस्।"
+
+#: frontend/templates/complaints/public_map.html
+msgid "View as list &rarr;"
+msgstr "सूचीमा हेर्नुहोस् &rarr;"
+
+#: frontend/templates/complaints/public_map.html
+msgid "%(points)s complaint%(points2)s on the map"
+msgstr "नक्सामा %(points)s उजुरी"
+
+#: frontend/templates/complaints/public_map.html
+msgid "Show all of Nepal"
+msgstr "पूरा नेपाल देखाउनुहोस्"
+
+#: frontend/templates/complaints/public_map.html
+msgid "Places with reported problems"
+msgstr "समस्या उजुरी भएका ठाउँहरू"
+
+#: frontend/templates/complaints/public_map.html
+msgid "No reported problems with a location match these filters."
+msgstr "यी फिल्टरसँग मिल्ने स्थानसहितको कुनै उजुरी छैन।"
+
+#: frontend/templates/complaints/submit.html
+msgid "Report a problem"
+msgstr "समस्या रिपोर्ट गर्नुहोस्"
+
+#: frontend/templates/complaints/submit.html
+msgid "Fill in the details below. You will get a reference number to track your report."
+msgstr "तलको विवरण भर्नुहोस्। उजुरी ट्र्याक गर्न तपाईंले सन्दर्भ नम्बर पाउनुहुनेछ।"
+
+#: frontend/templates/complaints/submit.html
+msgid "1. What is the problem?"
+msgstr "१. समस्या के हो?"
+
+#: frontend/templates/complaints/submit.html
+msgid "2. Photos"
+msgstr "२. फोटोहरू"
+
+#: frontend/templates/complaints/submit.html
+msgid "Location marked. Drag the pin if it is not exactly right."
+msgstr "स्थान चिन्ह लगाइयो। ठ्याक्कै नमिलेमा पिन तानेर मिलाउनुहोस्।"
+
+#: frontend/templates/complaints/submit.html
+msgid "3. Where is it?"
+msgstr "३. समस्या कहाँ छ?"
+
+#: frontend/templates/complaints/submit.html
+msgid "Click the map to place a pin (you can drag it), or use your current location."
+msgstr "पिन राख्न नक्सामा क्लिक गर्नुहोस् (तानेर सार्न मिल्छ), वा आफ्नो हालको स्थान प्रयोग गर्नुहोस्।"
+
+#: frontend/templates/complaints/submit.html
+msgid "Use my current location"
+msgstr "मेरो हालको स्थान प्रयोग गर्नुहोस्"
+
+#: frontend/templates/complaints/submit.html
+msgid "Map: click to choose the problem location"
+msgstr "नक्सा: समस्याको स्थान छान्न क्लिक गर्नुहोस्"
+
+#: frontend/templates/complaints/submit.html
+msgid "Submit complaint"
+msgstr "उजुरी पेस गर्नुहोस्"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "%(reference_number)s · Work"
+msgstr "%(reference_number)s · काम"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "&larr; My work"
+msgstr "&larr; मेरो काम"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Assigned to"
+msgstr "तोकिएको"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Get directions"
+msgstr "बाटो हेर्नुहोस्"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Open in OpenStreetMap &rarr;"
+msgstr "OpenStreetMap मा खोल्नुहोस् &rarr;"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Ready to start?"
+msgstr "काम सुरु गर्न तयार हुनुहुन्छ?"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Press this when your team begins the work. The citizen will see it is in progress."
+msgstr "तपाईंको टोलीले काम सुरु गरेपछि यो थिच्नुहोस्। नागरिकले काम भइरहेको देख्नेछन्।"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Start work"
+msgstr "काम सुरु गर्नुहोस्"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Update this job"
+msgstr "यो कामको अपडेट"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Post an update"
+msgstr "अपडेट दिनुहोस्"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Work is finished"
+msgstr "काम सकियो"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Post update"
+msgstr "अपडेट पठाउनुहोस्"
+
+#: frontend/templates/complaints/work_detail.html
+msgid "Mark as fixed"
+msgstr "मर्मत भयो भनी चिन्ह लगाउनुहोस्"
+
+#: frontend/templates/complaints/work_list.html
+msgid "My work"
+msgstr "मेरो काम"
+
+#: frontend/templates/complaints/work_list.html
+msgid "Namaste %(first_name)s"
+msgstr "नमस्ते %(first_name)s"
+
+#: frontend/templates/complaints/work_list.html
+msgid "Problems sent to %(department)s. Open one to post an update or mark it fixed."
+msgstr "%(department)s मा पठाइएका समस्याहरू। अपडेट दिन वा मर्मत भयो भन्न एउटा खोल्नुहोस्।"
+
+#: frontend/templates/complaints/work_list.html
+msgid "You are not in a department yet. Ask an administrator."
+msgstr "तपाईं अझै कुनै विभागमा हुनुहुन्न। प्रशासकलाई सोध्नुहोस्।"
+
+#: frontend/templates/complaints/work_list.html
+msgid "Only my jobs"
+msgstr "मेरो काम मात्र"
+
+#: frontend/templates/complaints/work_list.html
+msgid "No open jobs right now."
+msgstr "अहिले कुनै खुला काम छैन।"
+
+#: frontend/templates/complaints/work_list.html
+msgid "No complaints here."
+msgstr "यहाँ उजुरी छैन।"
+
+#: frontend/templates/core/about.html
+msgid "About Nagarik Voice"
+msgstr "नागरिक आवाजको बारेमा"
+
+#: frontend/templates/core/about.html
+msgid "Nagarik Voice connects citizens with their local authorities through a transparent complaint process. A citizen reports a problem, the authority reviews it and assigns it to the responsible department, the department records its progress, and the citizen can see whether the problem has actually been fixed."
+msgstr "नागरिक आवाजले पारदर्शी उजुरी प्रक्रियामार्फत नागरिकलाई स्थानीय निकायसँग जोड्छ। नागरिकले समस्या रिपोर्ट गर्छन्, निकायले समीक्षा गरेर जिम्मेवार विभागलाई तोक्छ, विभागले प्रगति जनाउँछ, र समस्या साँच्चै समाधान भयो कि भएन नागरिकले हेर्न सक्छन्।"
+
+#: frontend/templates/core/about.html
+msgid "For citizens"
+msgstr "नागरिकका लागि"
+
+#: frontend/templates/core/about.html
+msgid "Report problems with photos and a location, track every status change, and confirm the result when the work is done."
+msgstr "फोटो र स्थानसहित समस्या रिपोर्ट गर्नुहोस्, हरेक स्थिति परिवर्तन हेर्नुहोस्, र काम सकिएपछि नतिजा पुष्टि गर्नुहोस्।"
+
+#: frontend/templates/core/about.html
+msgid "For administrators"
+msgstr "प्रशासकका लागि"
+
+#: frontend/templates/core/about.html
+msgid "Review reports, reject invalid or duplicate ones with a reason, set priority and assign work to departments."
+msgstr "उजुरीको समीक्षा गर्नुहोस्, गलत वा दोहोरो उजुरी कारणसहित अस्वीकार गर्नुहोस्, प्राथमिकता राख्नुहोस् र विभागलाई काम तोक्नुहोस्।"
+
+#: frontend/templates/core/about.html
+msgid "For department staff"
+msgstr "विभागका कर्मचारीका लागि"
+
+#: frontend/templates/core/about.html
+msgid "See assigned work, record progress, and upload completion photos as evidence."
+msgstr "तोकिएको काम हेर्नुहोस्, प्रगति जनाउनुहोस्, र प्रमाणका रूपमा काम सकिएको फोटो राख्नुहोस्।"
+
+#: frontend/templates/core/about.html
+msgid "Our principles"
+msgstr "हाम्रा सिद्धान्त"
+
+#: frontend/templates/core/about.html
+msgid "Transparency."
+msgstr "पारदर्शिता।"
+
+#: frontend/templates/core/about.html
+msgid "Every report has a reference number and a visible status history."
+msgstr "हरेक उजुरीको सन्दर्भ नम्बर र देखिने स्थिति इतिहास हुन्छ।"
+
+#: frontend/templates/core/about.html
+msgid "Accountability."
+msgstr "जवाफदेहिता।"
+
+#: frontend/templates/core/about.html
+msgid "A report is marked resolved only with remarks and completion evidence, and citizens can say if it is still not fixed."
+msgstr "विवरण र काम सकिएको प्रमाण भएमा मात्र उजुरी समाधान भएको मानिन्छ, र समाधान नभए नागरिकले भन्न सक्छन्।"
+
+#: frontend/templates/core/about.html
+msgid "Privacy."
+msgstr "गोपनीयता।"
+
+#: frontend/templates/core/about.html
+msgid "Public pages show the problem and its location, never the reporter's name, email or phone number."
+msgstr "सार्वजनिक पेजमा समस्या र त्यसको स्थान मात्र देखिन्छ, रिपोर्ट गर्नेको नाम, इमेल वा फोन नम्बर कहिल्यै देखिँदैन।"
+
+#: frontend/templates/core/about.html
+msgid "Nagarik Voice is an independent project. It starts with one municipality (Bharatpur) and demonstrates the government workflow with administrator and department staff accounts. Reports are not sent to real government offices automatically."
+msgstr "नागरिक आवाज एउटा स्वतन्त्र परियोजना हो। यो एउटा नगरपालिका (भरतपुर) बाट सुरु हुन्छ र प्रशासक तथा विभागका कर्मचारी खाताबाट सरकारी कार्यप्रक्रिया देखाउँछ। उजुरी वास्तविक सरकारी कार्यालयमा आफैँ पठाइँदैन।"
+
+#: frontend/templates/core/about.html
+msgid "Photo credits"
+msgstr "फोटो श्रेय"
+
+#: frontend/templates/core/about.html
+msgid "Photos on this website come from Wikimedia Commons. They have been resized and cropped."
+msgstr "यस वेबसाइटका फोटोहरू विकिमिडिया कमन्सबाट लिइएका हुन्। तिनको आकार मिलाइएको र काटिएको छ।"
+
+#: frontend/templates/core/about.html
+msgid "by %(author)s,"
+msgstr "%(author)s द्वारा,"
+
+#: frontend/templates/core/contact.html
+msgid "Get in touch"
+msgstr "सम्पर्क गर्नुहोस्"
+
+#: frontend/templates/core/contact.html
+msgid "Questions about the website or your account? We are happy to help."
+msgstr "वेबसाइट वा तपाईंको खाताबारे प्रश्न छ? हामी सहयोग गर्न तयार छौँ।"
+
+#: frontend/templates/core/contact.html
+msgid "Website and account help"
+msgstr "वेबसाइट र खाता सहयोग"
+
+#: frontend/templates/core/contact.html
+msgid "Email the Nagarik Voice team:"
+msgstr "नागरिक आवाज टोलीलाई इमेल गर्नुहोस्:"
+
+#: frontend/templates/core/contact.html
+msgid "A contact email has not been published yet."
+msgstr "सम्पर्क इमेल अहिलेसम्म राखिएको छैन।"
+
+#: frontend/templates/core/contact.html
+msgid "Reporting a problem"
+msgstr "समस्या रिपोर्ट गर्दा"
+
+#: frontend/templates/core/contact.html
+msgid "Please do not send problem reports by email. Create an account and submit a report so it gets a reference number and can be tracked."
+msgstr "कृपया समस्या इमेलबाट नपठाउनुहोस्। खाता खोलेर उजुरी पेस गर्नुहोस्, ताकि त्यसले सन्दर्भ नम्बर पाओस् र ट्र्याक गर्न मिलोस्।"
+
+#: frontend/templates/core/contact.html
+msgid "Create an account"
+msgstr "खाता खोल्नुहोस्"
+
+#: frontend/templates/core/contact.html
+msgid "Emergencies:"
+msgstr "आपतकालीन अवस्था:"
+
+#: frontend/templates/core/contact.html
+msgid "Nagarik Voice is not an emergency service. For fires, accidents or other emergencies, call the police (100), fire brigade (101) or ambulance (102) immediately."
+msgstr "नागरिक आवाज आपतकालीन सेवा होइन। आगलागी, दुर्घटना वा अन्य आपतकालमा तुरुन्तै प्रहरी (१००), दमकल (१०१) वा एम्बुलेन्स (१०२) मा फोन गर्नुहोस्।"
+
+#: frontend/templates/core/home.html
+msgid "Home"
+msgstr "गृहपृष्ठ"
+
+#: frontend/templates/core/home.html
+msgid "A busy main road in Narayangadh, Bharatpur, with shops, motorbikes and hills in the distance"
+msgstr "भरतपुरको नारायणगढको व्यस्त मुख्य सडक, पसल, मोटरसाइकल र टाढा पहाडसहित"
+
+#: frontend/templates/core/home.html
+msgid "Bharatpur Metropolitan City"
+msgstr "भरतपुर महानगरपालिका"
+
+#: frontend/templates/core/home.html
+msgid "Spotted a pothole, a dark streetlight or a blocked drain? Take a photo, pin the place on the map, and follow your report until the municipality fixes it."
+msgstr "सडकमा खाल्डो, नबलेको बत्ती वा थुनिएको ढल देख्नुभयो? फोटो खिच्नुहोस्, नक्सामा ठाउँ चिन्ह लगाउनुहोस्, र नगरपालिकाले समाधान नगरेसम्म आफ्नो उजुरी ट्र्याक गर्नुहोस्।"
+
+#: frontend/templates/core/home.html
+msgid "View public complaints"
+msgstr "सार्वजनिक उजुरी हेर्नुहोस्"
+
+#: frontend/templates/core/home.html
+msgid "Being fixed"
+msgstr "काम हुँदै"
+
+#: frontend/templates/core/home.html
+msgid "Photo: Krish Dulal, CC BY-SA 3.0"
+msgstr "फोटो: Krish Dulal, CC BY-SA 3.0"
+
+#: frontend/templates/core/home.html
+msgid "From photo to fix"
+msgstr "फोटोदेखि मर्मतसम्म"
+
+#: frontend/templates/core/home.html
+msgid "Every report travels the same road. The numbers show how many reports are at each stop right now."
+msgstr "हरेक उजुरी एउटै बाटो हुँदै अघि बढ्छ। अङ्कले अहिले प्रत्येक चरणमा कति उजुरी छन् भनेर देखाउँछ।"
+
+#: frontend/templates/core/home.html
+msgid "Read the full process"
+msgstr "पूरा प्रक्रिया पढ्नुहोस्"
+
+#: frontend/templates/core/home.html
+msgid "What you can report"
+msgstr "के-के रिपोर्ट गर्न सकिन्छ"
+
+#: frontend/templates/core/home.html
+msgid "%(count)s report%(count2)s"
+msgstr "%(count)s उजुरी"
+
+#: frontend/templates/core/home.html
+msgid "Where problems are reported"
+msgstr "समस्याहरू कहाँ उजुरी गरिएका छन्"
+
+#: frontend/templates/core/home.html
+msgid "Open the full map"
+msgstr "पूरा नक्सा खोल्नुहोस्"
+
+#: frontend/templates/core/home.html
+msgid "Recently fixed"
+msgstr "भर्खरै मर्मत भएको"
+
+#: frontend/templates/core/home.html
+msgid "After-repair photo: %(title)s"
+msgstr "मर्मतपछिको फोटो: %(title)s"
+
+#: frontend/templates/core/home.html
+msgid "Fixed"
+msgstr "मर्मत भयो"
+
+#: frontend/templates/core/home.html
+msgid "Rated %(rating)s out of 5"
+msgstr "५ मध्ये %(rating)s मूल्याङ्कन"
+
+#: frontend/templates/core/home.html
+msgid "The citizen who reported it"
+msgstr "उजुरी गर्ने नागरिक"
+
+#: frontend/templates/core/home.html
+msgid "Fixed problems will appear here with their after-repair photo."
+msgstr "मर्मत भएका समस्याहरू मर्मतपछिको फोटोसहित यहाँ देखिनेछन्।"
+
+#: frontend/templates/core/home.html
+msgid "Recently reported"
+msgstr "भर्खरै रिपोर्ट भएका"
+
+#: frontend/templates/core/home.html
+msgid "See all public complaints"
+msgstr "सबै सार्वजनिक उजुरी हेर्नुहोस्"
+
+#: frontend/templates/core/home.html
+msgid "No problems have been reported yet. Be the first to raise one in your community."
+msgstr "अहिलेसम्म कुनै समस्या रिपोर्ट भएको छैन। आफ्नो समुदायको समस्या उठाउने पहिलो व्यक्ति बन्नुहोस्।"
+
+#: frontend/templates/core/home.html
+msgid "Seen a problem on your street?"
+msgstr "तपाईंको टोलमा समस्या देख्नुभयो?"
+
+#: frontend/templates/core/home.html
+msgid "Report it in two minutes with a photo and a pin on the map."
+msgstr "फोटो र नक्सामा चिन्ह लगाएर दुई मिनेटमै उजुरी गर्नुहोस्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "How It Works"
+msgstr "कसरी काम गर्छ"
+
+#: frontend/templates/core/how_it_works.html
+msgid "From report to repair"
+msgstr "रिपोर्टदेखि मर्मतसम्म"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Every report follows the same clear steps, so everyone can see what is happening."
+msgstr "हरेक उजुरी एउटै स्पष्ट चरण पार गर्छ, त्यसैले के भइरहेको छ सबैले देख्न सक्छन्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Spot a problem"
+msgstr "समस्या देख्नुहोस्"
+
+#: frontend/templates/core/how_it_works.html
+msgid "You notice a pothole, a broken streetlight or a blocked drain and take a photo."
+msgstr "सडकमा खाल्डो, बिग्रेको बत्ती वा थुनिएको ढल देखेर फोटो खिच्नुहोस्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Submit a report"
+msgstr "उजुरी पेस गर्नुहोस्"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Sign in, then add a title, description, category, photo and the location (GPS or picked on a map)."
+msgstr "लग इन गरेर शीर्षक, विवरण, वर्ग, फोटो र स्थान (GPS वा नक्सामा छानेर) राख्नुहोस्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Get a reference number"
+msgstr "सन्दर्भ नम्बर पाउनुहोस्"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Your report gets a unique number, such as NV-2026-000042, and starts as"
+msgstr "तपाईंको उजुरीले NV-2026-000042 जस्तो छुट्टै नम्बर पाउँछ, र सुरुको स्थिति हुन्छ:"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Review and assignment"
+msgstr "समीक्षा र जिम्मेवारी"
+
+#: frontend/templates/core/how_it_works.html
+msgid "An administrator reviews it, sets a priority and assigns it to the responsible department."
+msgstr "प्रशासकले समीक्षा गर्छन्, प्राथमिकता राख्छन् र जिम्मेवार विभागलाई तोक्छन्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Work in progress"
+msgstr "काम हुँदै"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Department staff add progress remarks and evidence as they work."
+msgstr "काम गर्दै जाँदा विभागका कर्मचारीले प्रगति विवरण र प्रमाण राख्छन्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "Resolved with evidence"
+msgstr "प्रमाणसहित समाधान"
+
+#: frontend/templates/core/how_it_works.html
+msgid "When the work is done, staff upload an after-repair photo and mark it"
+msgstr "काम सकिएपछि कर्मचारीले मर्मतपछिको फोटो राखेर स्थिति बदल्छन्:"
+
+#: frontend/templates/core/how_it_works.html
+msgid "You confirm"
+msgstr "तपाईं पुष्टि गर्नुहुन्छ"
+
+#: frontend/templates/core/how_it_works.html
+msgid "You check the result and confirm the fix, or report that the problem is still there."
+msgstr "तपाईं नतिजा हेरेर समाधान पुष्टि गर्नुहुन्छ, वा समस्या अझै छ भनी जनाउनुहुन्छ।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "What each status means"
+msgstr "हरेक स्थितिको अर्थ"
+
+#: frontend/templates/core/how_it_works.html
+msgid "The citizen has sent the complaint."
+msgstr "नागरिकले उजुरी पठाएका छन्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "An administrator is checking the report."
+msgstr "प्रशासकले उजुरी जाँच गर्दै छन्।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "The responsible department or staff member has been selected."
+msgstr "जिम्मेवार विभाग वा कर्मचारी छानिएको छ।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "The department has started working on the issue."
+msgstr "विभागले समस्यामा काम सुरु गरेको छ।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "The department reports the work complete and supplies evidence."
+msgstr "विभागले काम सकिएको जनाएर प्रमाण दिएको छ।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "The citizen or administrator says the issue is not actually fixed."
+msgstr "नागरिक वा प्रशासकका अनुसार समस्या साँच्चै समाधान भएको छैन।"
+
+#: frontend/templates/core/how_it_works.html
+msgid "An administrator rejected the report as invalid or a duplicate, with a reason."
+msgstr "प्रशासकले उजुरीलाई गलत वा दोहोरो भनी कारणसहित अस्वीकार गरेका छन्।"
+
+#: frontend/templates/dashboards/_chart_table.html
+msgid "Show as table"
+msgstr "तालिकामा देखाउनुहोस्"
+
+#: frontend/templates/dashboards/_chart_table.html
+msgid "Complaints"
+msgstr "उजुरी"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Administrator overview"
+msgstr "प्रशासकको सारांश"
+
+#: frontend/templates/dashboards/admin.html
+msgid "%(total)s complaint%(total2)s in total."
+msgstr "जम्मा %(total)s उजुरी।"
+
+#: frontend/templates/dashboards/admin.html
+msgid "%(open)s still open."
+msgstr "%(open)s वटा अझै खुला छन्।"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Review new complaints"
+msgstr "नयाँ उजुरी समीक्षा गर्नुहोस्"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Need review (new + reopened)"
+msgstr "समीक्षा बाँकी (नयाँ + फेरि खोलिएका)"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Reviewed, not yet assigned"
+msgstr "समीक्षा भयो, तोक्न बाँकी"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Open high-priority"
+msgstr "बाँकी उच्च प्राथमिकता"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Waiting for review"
+msgstr "समीक्षा पर्खिरहेका"
+
+#: frontend/templates/dashboards/admin.html
+msgid "See all &rarr;"
+msgstr "सबै हेर्नुहोस् &rarr;"
+
+#: frontend/templates/dashboards/admin.html
+msgid "%(created_at)s ago"
+msgstr "%(created_at)s अघि"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Nothing is waiting for review."
+msgstr "समीक्षा पर्खिरहेको केही छैन।"
+
+#: frontend/templates/dashboards/admin.html
+msgid "By status"
+msgstr "स्थिति अनुसार"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Where the open complaints are"
+msgstr "खुला उजुरीहरू कहाँ छन्"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Open work by department"
+msgstr "विभाग अनुसार बाँकी काम"
+
+#: frontend/templates/dashboards/admin.html
+msgid "No departments yet."
+msgstr "अहिलेसम्म विभाग छैन।"
+
+#: frontend/templates/dashboards/admin.html
+msgid "Add a department"
+msgstr "विभाग थप्नुहोस्"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Analytics"
+msgstr "विश्लेषण"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Total complaints"
+msgstr "जम्मा उजुरी"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Resolved (excl. rejected)"
+msgstr "समाधान दर (अस्वीकृत बाहेक)"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Average days to resolve"
+msgstr "समाधान गर्न लाग्ने औसत दिन"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Average citizen rating"
+msgstr "नागरिकको औसत मूल्याङ्कन"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Complaints per month"
+msgstr "महिनाअनुसार उजुरी"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Line chart of complaints per month"
+msgstr "महिनाअनुसार उजुरीको रेखा चार्ट"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "By category"
+msgstr "वर्ग अनुसार"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Bar chart of complaints by category"
+msgstr "वर्ग अनुसार उजुरीको बार चार्ट"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Bar chart of complaints by status"
+msgstr "स्थिति अनुसार उजुरीको बार चार्ट"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Department performance"
+msgstr "विभागको कार्यसम्पादन"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Handled"
+msgstr "हेरिएका"
+
+#: frontend/templates/dashboards/analytics.html
+msgid "Avg. days to resolve"
+msgstr "समाधानको औसत दिन"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "My complaints"
+msgstr "मेरा उजुरी"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "Namaste, %(first_name)s"
+msgstr "नमस्ते, %(first_name)s"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "The problems you reported and how far each one has got."
+msgstr "तपाईंले उजुरी गरेका समस्याहरू र प्रत्येक कहाँसम्म पुगेको छ।"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "Filter by status"
+msgstr "स्थिति अनुसार छान्नुहोस्"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "No complaints with this status"
+msgstr "यो स्थितिको उजुरी छैन"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "Show all"
+msgstr "सबै देखाउनुहोस्"
+
+#: frontend/templates/dashboards/citizen.html
+msgid "You have not reported any problems yet"
+msgstr "तपाईंले अहिलेसम्म कुनै समस्या रिपोर्ट गर्नुभएको छैन"
+
+#: frontend/templates/departments/department_form.html
+msgid "Edit %(name)s"
+msgstr "%(name)s सम्पादन"
+
+#: frontend/templates/departments/department_form.html
+msgid "Add department"
+msgstr "विभाग थप्नुहोस्"
+
+#: frontend/templates/departments/department_form.html
+msgid "&larr; Departments"
+msgstr "&larr; विभागहरू"
+
+#: frontend/templates/departments/department_list.html
+msgid "Departments"
+msgstr "विभागहरू"
+
+#: frontend/templates/departments/department_list.html
+msgid "Active staff"
+msgstr "सक्रिय कर्मचारी"
+
+#: frontend/templates/departments/department_list.html
+msgid "State"
+msgstr "अवस्था"
+
+#: frontend/templates/departments/department_list.html
+msgid "Actions"
+msgstr "कार्य"
+
+#: frontend/templates/departments/department_list.html
+msgid "Active"
+msgstr "सक्रिय"
+
+#: frontend/templates/departments/department_list.html
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+#: frontend/templates/departments/department_list.html
+msgid "Edit"
+msgstr "सम्पादन"
+
+#: frontend/templates/departments/department_list.html
+msgid "No departments yet"
+msgstr "अहिलेसम्म विभाग छैन"
+
+#: frontend/templates/departments/department_list.html
+msgid "Add departments such as Roads, Electricity or Water Supply, then add their staff."
+msgstr "सडक, बिजुली वा खानेपानी जस्ता विभाग थपेर तिनका कर्मचारी थप्नुहोस्।"
+
+#: frontend/templates/departments/staff_form.html
+msgid "Add staff"
+msgstr "कर्मचारी थप्नुहोस्"
+
+#: frontend/templates/departments/staff_form.html
+msgid "Edit %(member)s"
+msgstr "%(member)s सम्पादन"
+
+#: frontend/templates/departments/staff_form.html
+msgid "&larr; Staff"
+msgstr "&larr; कर्मचारी"
+
+#: frontend/templates/departments/staff_form.html
+msgid "Add staff account"
+msgstr "कर्मचारी खाता थप्नुहोस्"
+
+#: frontend/templates/departments/staff_form.html
+msgid "Set a first password and share it with the staff member privately. They can change it from their profile."
+msgstr "पहिलो पासवर्ड राखेर कर्मचारीलाई गोप्य रूपमा दिनुहोस्। उहाँले आफ्नो प्रोफाइलबाट बदल्न सक्नुहुन्छ।"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Staff"
+msgstr "कर्मचारी"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Filter by department"
+msgstr "विभाग अनुसार छान्नुहोस्"
+
+#: frontend/templates/departments/staff_list.html
+msgid "All departments"
+msgstr "सबै विभाग"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Filter"
+msgstr "छान्नुहोस्"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Name"
+msgstr "नाम"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Account"
+msgstr "खाता"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Deactivated"
+msgstr "निष्क्रिय गरिएको"
+
+#: frontend/templates/departments/staff_list.html
+msgid "No staff accounts yet"
+msgstr "अहिलेसम्म कर्मचारी खाता छैन"
+
+#: frontend/templates/departments/staff_list.html
+msgid "Create a department first, then add the people who work in it."
+msgstr "पहिले विभाग बनाउनुहोस्, अनि त्यहाँ काम गर्ने व्यक्ति थप्नुहोस्।"
+
+#: frontend/templates/notifications/list.html
+msgid "Notifications"
+msgstr "सूचनाहरू"
+
+#: frontend/templates/notifications/list.html
+msgid "Mark all as read"
+msgstr "सबै पढिएको बनाउनुहोस्"
+
+#: frontend/templates/notifications/list.html
+msgid "(unread)"
+msgstr "(नपढिएको)"
+
+#: frontend/templates/notifications/list.html
+msgid "&larr; Newer"
+msgstr "&larr; नयाँ"
+
+#: frontend/templates/notifications/list.html
+msgid "Older &rarr;"
+msgstr "पुराना &rarr;"
+
+#: frontend/templates/notifications/list.html
+msgid "No notifications yet."
+msgstr "अहिलेसम्म सूचना छैन।"
+
+#: frontend/templates/partials/account_links.html
+msgid "(%(unread_notifications)s unread)"
+msgstr "(%(unread_notifications)s नपढिएको)"
+
+#: frontend/templates/partials/account_links.html
+msgid "Dashboard"
+msgstr "ड्यासबोर्ड"
+
+#: frontend/templates/partials/account_links.html
+msgid "Profile"
+msgstr "प्रोफाइल"
+
+#: frontend/templates/partials/account_links.html
+msgid "Log out"
+msgstr "लग आउट"
+
+#: frontend/templates/partials/admin_nav.html
+msgid "Administrator menu"
+msgstr "प्रशासक मेनु"
+
+#: frontend/templates/partials/admin_nav.html
+msgid "Overview"
+msgstr "सारांश"
+
+#: frontend/templates/partials/admin_nav.html
+msgid "Profile settings"
+msgstr "प्रोफाइल सेटिङ"
+
+#: frontend/templates/partials/complaint_card.html
+msgid "Reference and date"
+msgstr "सन्दर्भ र मिति"
+
+#: frontend/templates/partials/complaint_card.html
+msgid "%(reference_number)s, reported"
+msgstr "%(reference_number)s, रिपोर्ट गरिएको"
+
+#: frontend/templates/partials/form_field.html
+msgid "(optional)"
+msgstr "(ऐच्छिक)"
+
+#: frontend/templates/partials/nepali_typing_toggle.html
+msgid "(type Nepali with English letters)"
+msgstr "(अंग्रेजी अक्षरले नेपाली टाइप गर्नुहोस्)"
+
+#: frontend/templates/partials/nepali_typing_toggle.html
+msgid "Type a word and press space. Example:"
+msgstr "शब्द टाइप गरेर स्पेस थिच्नुहोस्। उदाहरण:"
+
+#: frontend/templates/partials/photo_button.html
+msgid "Take or choose photos"
+msgstr "फोटो खिच्नुहोस् वा छान्नुहोस्"

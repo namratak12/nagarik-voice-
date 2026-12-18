@@ -1,0 +1,12 @@
+{% load i18n %}
+{# Map of complaints plus its colour legend. Points come from {{ points|json_script:"map-points" }}; static/js/issue-map.js draws them. #}
+<div id="issue-map" class="mt-3 {{ map_height|default:"h-[32rem]" }} overflow-hidden rounded-2xl border border-line" data-issue-map{% if map_start %} data-start="{{ map_start }}"{% endif %}
+     data-label-status="{% translate 'Status' %}" data-label-reported="{% translate 'Reported' %}" data-label-open="{% translate 'Open complaint' %}"
+     role="application" aria-label="{% translate 'Map of reported problems' %}"></div>
+<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="{% translate 'Legend' %}">
+  <li class="flex items-center gap-2"><span class="size-3 rounded-full border-2 border-white bg-[#64748b] ring-1 ring-[#64748b]"></span>{% translate "Submitted / under review" %}</li>
+  <li class="flex items-center gap-2"><span class="size-3 rounded-full border-2 border-white bg-[#1c42c2] ring-1 ring-[#1c42c2]"></span>{% translate "Being worked on" %}</li>
+  <li class="flex items-center gap-2"><span class="size-3 rounded-full border-2 border-white bg-[#047857] ring-1 ring-[#047857]"></span>{% translate "Resolved" %}</li>
+  <li class="flex items-center gap-2"><span class="size-3 rounded-full border-2 border-white bg-[#c2410c] ring-1 ring-[#c2410c]"></span>{% translate "Reopened" %}</li>
+  {% if show_rejected %}<li class="flex items-center gap-2"><span class="size-3 rounded-full border-2 border-white bg-[#9f1239] ring-1 ring-[#9f1239]"></span>{% translate "Rejected" %}</li>{% endif %}
+</ul>

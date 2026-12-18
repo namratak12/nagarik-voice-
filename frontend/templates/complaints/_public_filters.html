@@ -1,0 +1,30 @@
+{% load i18n %}
+{# Filters shared by the public list and the public map. #}
+<form method="get" action="{{ action_url }}" class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end" aria-label="{% translate 'Filter complaints' %}">
+  <div class="lg:col-span-2">
+    <label for="q" class="block text-sm font-medium">{% translate "Search" %}</label>
+    <input id="q" name="q" value="{{ filters.q }}" placeholder="{% translate 'Reference, title or place' %}" class="field-input mt-1">
+  </div>
+  <div>
+    <label for="category" class="block text-sm font-medium">{% translate "Category" %}</label>
+    <select id="category" name="category" class="field-input mt-1">
+      <option value="">{% translate "All categories" %}</option>
+      {% for value, label in categories %}<option value="{{ value }}" {% if value == filters.category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="status" class="block text-sm font-medium">{% translate "Status" %}</label>
+    <select id="status" name="status" class="field-input mt-1">
+      <option value="">{% translate "All statuses" %}</option>
+      {% for value, label in statuses %}<option value="{{ value }}" {% if value == filters.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="ward" class="block text-sm font-medium">{% translate "Ward" %}</label>
+    <input id="ward" name="ward" type="number" min="1" max="50" value="{{ filters.ward }}" class="field-input mt-1">
+  </div>
+  <div class="flex gap-2 lg:col-span-5">
+    <button type="submit" class="btn-primary">{% translate "Apply filters" %}</button>
+    {% if filters.q or filters.category or filters.status or filters.ward %}<a href="{{ action_url }}" class="btn-secondary">{% translate "Clear" %}</a>{% endif %}
+  </div>
+</form>

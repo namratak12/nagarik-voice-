@@ -1,0 +1,9 @@
+{# English / नेपाली switch. Saves the choice in a cookie and returns to the same page. #}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<form method="post" action="{% url 'set_language' %}" class="flex items-center rounded-lg border border-line p-0.5 text-sm">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" name="language" value="en" lang="en" class="rounded-md px-2 py-1 font-medium {% if LANGUAGE_CODE == 'en' %}bg-brand-700 text-white{% else %}text-muted hover:text-brand-700{% endif %}" {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %}>EN</button>
+  <button type="submit" name="language" value="ne" lang="ne" class="rounded-md px-2 py-1 font-medium {% if LANGUAGE_CODE == 'ne' %}bg-brand-700 text-white{% else %}text-muted hover:text-brand-700{% endif %}" {% if LANGUAGE_CODE == 'ne' %}aria-current="true"{% endif %}>नेपाली</button>
+</form>

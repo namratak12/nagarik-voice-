@@ -1,0 +1,17 @@
+{
+  "name": "nagarik-voice",
+  "private": true,
+  "description": "Frontend build tools for Nagarik Voice (Tailwind CSS).",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/src/input.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./static/src/input.css -o ./static/css/app.css --watch",
+    "vendor": "node -e \"const fs=require('fs');fs.cpSync('node_modules/leaflet/dist','static/vendor/leaflet',{recursive:true});fs.mkdirSync('static/vendor/chartjs',{recursive:true});for(const f of ['chart.umd.min.js','chart.umd.min.js.map'])fs.copyFileSync('node_modules/chart.js/dist/'+f,'static/vendor/chartjs/'+f);fs.mkdirSync('static/vendor/mukta',{recursive:true});for(const s of ['latin','devanagari'])for(const w of [400,600,700])fs.copyFileSync('node_modules/@fontsource/mukta/files/mukta-'+s+'-'+w+'-normal.woff2','static/vendor/mukta/mukta-'+s+'-'+w+'-normal.woff2')\""
+  },
+  "devDependencies": {
+    "@fontsource/mukta": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "chart.js": "4.6.3",
+    "leaflet": "1.9.4",
+    "tailwindcss": "^4.3.5"
+  }
+}

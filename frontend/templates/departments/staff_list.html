@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Staff" %}{% endblock %}
+
+{% block content %}
+{% include "partials/admin_nav.html" %}
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h1 class="text-3xl font-bold tracking-tight text-brand-900">{% translate "Department staff" %}</h1>
+    <div class="flex flex-wrap items-end gap-2">
+      <form method="get" class="flex items-end gap-2" aria-label="{% translate 'Filter by department' %}">
+        <div>
+          <label for="department" class="block text-sm font-medium">{% translate "Department" %}</label>
+          <select id="department" name="department" class="field-input mt-1">
+            <option value="">{% translate "All departments" %}</option>
+            {% for d in departments %}<option value="{{ d.pk }}" {% if selected_department == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn-secondary">{% translate "Filter" %}</button>
+      </form>
+      <a href="{% url 'departments:staff_create' %}" class="btn-primary">{% translate "Add staff" %}</a>
+    </div>
+  </div>
+
+  {% if staff %}
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-line bg-surface text-xs uppercase tracking-wide text-muted">
+        <tr>
+          <th scope="col" class="px-4 py-3">{% translate "Name" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Department" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Contact" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Open work" %}</th>
+          <th scope="col" class="px-4 py-3">{% translate "Account" %}</th>
+          <th scope="col" class="px-4 py-3"><span class="sr-only">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        {% for m in staff %}
+        <tr>
+          <td class="px-4 py-3 font-semibold">{{ m.get_full_name|default:m.email }}</td>
+          <td class="px-4 py-3">{{ m.department|default:"—" }}</td>
+          <td class="px-4 py-3 text-muted">{{ m.email }}{% if m.phone %}<br>{{ m.phone }}{% endif %}</td>
+          <td class="px-4 py-3">{{ m.open_count }}</td>
+          <td class="px-4 py-3">{% if m.is_active %}<span class="text-emerald-700">{% translate "Active" %}</span>{% else %}<span class="text-muted">{% translate "Deactivated" %}</span>{% endif %}</td>
+          <td class="px-4 py-3 text-right"><a href="{% url 'departments:staff_edit' m.pk %}" class="font-semibold text-brand-700 hover:underline">{% translate "Edit" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="mt-6 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+    <p class="font-semibold">{% translate "No staff accounts yet" %}</p>
+    <p class="mt-1 text-sm text-muted">{% translate "Create a department first, then add the people who work in it." %}</p>
+    <a href="{% url 'departments:staff_create' %}" class="btn-primary mt-4">{% translate "Add staff" %}</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Nagarik Voice{% endblock %} {% translate "· Nagarik Voice" %}</title>
+  <meta name="description" content="{% block meta_description %}Report public infrastructure problems in your community and track how they get fixed.{% endblock %}">
+  {# app.css is built by Tailwind from static/src/input.css (npm run build:css) #}
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="flex min-h-full flex-col bg-surface text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow">{% translate "Skip to main content" %}</a>
+
+  {% block header %}
+  {% with current=request.resolver_match.view_name %}
+  <header class="sticky top-0 z-40 border-b border-t-4 border-line border-t-accent-600 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="{% url 'core:home' %}" class="flex shrink-0 items-center gap-2 font-semibold tracking-tight text-brand-800">
+        <span class="grid size-8 place-items-center rounded-lg bg-brand-700 text-sm font-bold text-white shadow-[inset_0_-3px_0_var(--color-accent-500)]" aria-hidden="true">NV</span>
+        <span>Nagarik Voice</span>
+      </a>
+
+      {# Desktop navigation #}
+      <nav aria-label="{% translate 'Main' %}" class="hidden items-center gap-1 xl:flex">
+        {% include "partials/nav_links.html" with link_class="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium" %}
+      </nav>
+
+      <div class="hidden items-center gap-3 whitespace-nowrap text-sm xl:flex">
+        {% include "partials/language_switch.html" %}
+        {% include "partials/account_links.html" %}
+      </div>
+
+      {# Mobile menu button (static/js/nav.js opens and closes the menu) #}
+      <button type="button" class="inline-flex items-center justify-center rounded-md p-2 text-ink hover:bg-surface xl:hidden"
+              data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+        <span class="sr-only">{% translate "Open menu" %}</span>
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-line bg-white xl:hidden">
+      <nav aria-label="{% translate 'Main (mobile)' %}" class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6">
+        {% include "partials/nav_links.html" with link_class="rounded-md px-3 py-2 text-base font-medium" %}
+      </nav>
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 border-t border-line px-4 py-3 text-sm sm:px-6">
+        {% include "partials/language_switch.html" %}
+        {% include "partials/account_links.html" %}
+      </div>
+    </div>
+  </header>
+  {% endwith %}
+  {% endblock %}
+
+  {% if messages %}
+  <div class="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6" role="status">
+    {% for message in messages %}
+      <div class="mb-2 rounded-lg border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'success' %}border-green-200 bg-green-50 text-green-800{% else %}border-brand-100 bg-brand-50 text-brand-900{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main id="main" class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="border-t-4 border-accent-600 bg-brand-900 text-brand-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+      <div>
+        <p class="flex items-center gap-2 font-semibold text-white">
+          <span class="grid size-8 place-items-center rounded-lg bg-white text-sm font-bold text-brand-800" aria-hidden="true">NV</span>
+          Nagarik Voice
+        </p>
+        <p class="mt-3 text-sm">{% translate "Your Community. Your Voice. Our Responsibility." %}</p>
+      </div>
+      <nav aria-label="{% translate 'Footer' %}">
+        <p class="text-sm font-semibold text-white">{% translate "Explore" %}</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="hover:text-white" href="{% url 'complaints:public_list' %}">{% translate "Public complaints" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'core:how_it_works' %}">{% translate "How it works" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'core:about' %}">{% translate "About" %}</a></li>
+          <li><a class="hover:text-white" href="{% url 'core:contact' %}">{% translate "Contact" %}</a></li>
+        </ul>
+      </nav>
+      <p class="text-sm text-brand-200">
+        {% translate "Nagarik Voice is an independent civic-tech project. It demonstrates the municipal workflow with administrator and staff accounts; reports are not sent to government offices automatically." %}
+      </p>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-brand-200 sm:px-6">&copy; {% now "Y" %} Nagarik Voice</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script src="{% static 'js/nav.js' %}" defer></script>
+  <script src="{% static 'js/nepali-typing.js' %}" defer></script>
+  <script src="{% static 'js/photo-input.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

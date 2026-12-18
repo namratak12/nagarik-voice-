@@ -1,0 +1,21 @@
+{% load i18n %}
+{# Main navigation links. Needs `current` (the current view name) and `link_class`. #}
+{# Administrators work from their dashboard, so the public links are hidden for them. #}
+{% if user.is_citizen %}
+{# Citizens get a short menu: the rest (How it works, About, Contact) is in the footer. #}
+<a href="{% url 'core:home' %}" class="{{ link_class }} {% if current == 'core:home' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'core:home' %}aria-current="page"{% endif %}>{% translate "Home" %}</a>
+<a href="{% url 'complaints:map' %}" class="{{ link_class }} {% if current == 'complaints:map' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'complaints:map' %}aria-current="page"{% endif %}>{% translate "Issue Map" %}</a>
+<a href="{% url 'complaints:my_list' %}" class="{{ link_class }} {% if current == 'complaints:my_list' or current == 'complaints:my_detail' or current == 'dashboards:citizen' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'complaints:my_list' or current == 'dashboards:citizen' %}aria-current="page"{% endif %}>{% translate "My complaints" %}</a>
+{% elif user.is_department_staff %}
+{# Department staff: their work list and the map. #}
+<a href="{% url 'work:list' %}" class="{{ link_class }} {% if 'work:' in current %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'work:list' %}aria-current="page"{% endif %}>{% translate "My work" %}</a>
+<a href="{% url 'complaints:map' %}" class="{{ link_class }} {% if current == 'complaints:map' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'complaints:map' %}aria-current="page"{% endif %}>{% translate "Issue Map" %}</a>
+{% elif not user.is_government_admin %}
+{% url 'core:home' as home_url %}
+<a href="{{ home_url }}" class="{{ link_class }} {% if current == 'core:home' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'core:home' %}aria-current="page"{% endif %}>{% translate "Home" %}</a>
+<a href="{% url 'complaints:public_list' %}" class="{{ link_class }} {% if current == 'complaints:public_list' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'complaints:public_list' %}aria-current="page"{% endif %}>{% translate "Public Complaints" %}</a>
+<a href="{% url 'complaints:map' %}" class="{{ link_class }} {% if current == 'complaints:map' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'complaints:map' %}aria-current="page"{% endif %}>{% translate "Issue Map" %}</a>
+<a href="{% url 'core:how_it_works' %}" class="{{ link_class }} {% if current == 'core:how_it_works' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'core:how_it_works' %}aria-current="page"{% endif %}>{% translate "How It Works" %}</a>
+<a href="{% url 'core:about' %}" class="{{ link_class }} {% if current == 'core:about' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'core:about' %}aria-current="page"{% endif %}>{% translate "About" %}</a>
+<a href="{% url 'core:contact' %}" class="{{ link_class }} {% if current == 'core:contact' %}text-brand-800 shadow-[inset_0_-3px_0_var(--color-accent-500)] rounded-b-none{% else %}text-ink hover:bg-surface hover:text-brand-700{% endif %}" {% if current == 'core:contact' %}aria-current="page"{% endif %}>{% translate "Contact" %}</a>
+{% endif %}

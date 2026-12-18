@@ -1,0 +1,15 @@
+{% load i18n %}
+{# Progress notes from the department. Needs `updates`. #}
+<section class="card">
+  <h2 class="font-semibold text-brand-900">{% translate "Progress updates" %}</h2>
+  {% if updates %}
+  <ul class="mt-4 divide-y divide-line text-sm">
+    {% for u in updates %}
+    <li class="py-3">
+      <p class="whitespace-pre-line">{{ u.note }}</p>
+      <p class="mt-1 text-xs text-muted">{{ u.created_at|date:"j M Y, g:i A" }}{% if show_author and u.author %} · {{ u.author }}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="mt-2 text-sm text-muted">{% translate "No progress updates yet." %}</p>{% endif %}
+</section>
